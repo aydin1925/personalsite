@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Globe Preview — Local</title>
+  <style>
+    body {
+      margin: 0;
+      background: #05060B;
+      color: #EDEDED;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    #globeViz {
+      width: min(90vmin, 800px);
+      height: min(90vmin, 800px);
+    }
+    #status {
+      position: fixed;
+      bottom: 20px; left: 50%;
+      transform: translateX(-50%);
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 12px;
+      color: rgba(237, 237, 237, 0.7);
+      letter-spacing: 0.05em;
+      padding: 8px 16px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      transition: opacity 400ms;
+    }
+    #status.err { color: #EF4444; }
+    #status.hidden { opacity: 0; pointer-events: none; }
+  </style>
+  <script>
+    // Tanımları script tag'lerinden ÖNCE, global scope'ta yap
+    window.gLog = function(msg) {
+      console.log('[globe]', msg);
+      var el = document.getElementById('status');
+      if (el) el.textContent = msg;
+    };
+    window.gFail = function(msg) {
+      console.error('[globe]', msg);
+      var el = document.getElementById('status');
+      if (el) { el.textContent = msg; el.classList.add('err'); }
+    };
+  </script>
+</head>
+<body>
+  <div id="globeViz"></div>
+  <div id="status">Yükleniyor…</div>
+
+  <script src="/vendor/three.min.js"
+          onload="gLog('three.js OK')"
+          onerror="gFail('three.js yüklenemedi')"></script>
+  <script src="/vendor/globe.gl.min.js"
+          onload="gLog('globe.gl OK')"
+          onerror="gFail('globe.gl yüklenemedi')"></script>
+  <script>
+    function waitForLibs(cb) {
+      if (typeof Globe !== 'undefined' && typeof THREE !== 'undefined') { cb(); return; }
+      setTimeout(function(){ waitForLibs(cb); }, 100);
+    }
+
+    function tryLoadTexture() {
+      gLog('Texture yükleniyor…');
+      var img = new Image();
+      img.onload = function() { gLog('Texture geldi, globe kurulumu'); buildGlobe(); };
+      img.onerror = function() { gFail('earth.jpg bulunamadı'); };
+      img.src = '/vendor/earth.jpg';
+    }
+
+    function buildGlobe() {
+      var globe = Globe()(document.getElementById('globeViz'))
+        .globeImageUrl('/vendor/earth.jpg')
+        .backgroundColor('rgba(0,0,0,0)')
+        .showAtmosphere(true)
+        .atmosphereColor('#10B981')
+        .atmosphereAltitude(0.18);
+
+      // 23.5° eksen eğikliği — kamera "up" vektörünü eğerek elde ediyoruz
+      var TILT = 23.5 * Math.PI / 180;
+      globe.camera().up.set(Math.sin(-TILT), Math.cos(-TILT), 0);
+      globe.camera().lookAt(0, 0, 0);
+
+      var controls = globe.controls();
+      if (controls) {
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 0.4;
+        // OrbitControls "up" vektörünü de güncelle ki drag doğru dönsün
+        controls.object.up.copy(globe.camera().up);
+        controls.update();
+        gLog('Hazır · sürükle');
+      } else {
+        gFail('controls alınamadı');
+      }
+
+      setTimeout(function() {
+        var s = document.getElementById('status');
+        if (s) s.classList.add('hidden');
+      }, 3000);
+    }
+
+    waitForLibs(tryLoadTexture);
+  </script>
+</body>
+</html>

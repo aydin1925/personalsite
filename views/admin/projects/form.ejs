@@ -1,0 +1,200 @@
+<a href="/admin/projects" class="back-link">
+  <i class="fas fa-arrow-left"></i> Proje listesine dön
+</a>
+
+<div class="page-header">
+  <div class="corporate-label"><div class="line"></div> PORTFOLYO</div>
+  <h2 class="page-title"><%= title %></h2>
+</div>
+
+<% if (error) { %>
+  <div class="alert alert-danger">
+    <i class="fas fa-exclamation-triangle"></i>
+    <%= error %>
+  </div>
+<% } %>
+
+<form action="<%= action %><%= action.includes('?') ? '&' : '?' %>_csrf=<%= encodeURIComponent(csrfToken) %>" method="POST" enctype="multipart/form-data">
+
+  <label>
+    Başlık *
+    <input type="text" name="title" required value="<%= project.title || '' %>">
+  </label>
+
+  <label>
+    Slug *
+    <input type="text" name="slug" required pattern="[a-z0-9-]+" value="<%= project.slug || '' %>">
+  </label>
+
+  <label>
+    Açıklama *
+    <textarea name="description" rows="4" required><%= project.description || '' %></textarea>
+  </label>
+
+  <label>
+    Kapak Görseli
+    <input type="file" name="cover_image" accept="image/*">
+    <% if (project.cover_image) { %>
+      <small>
+        Mevcut:
+        <img src="<%= project.cover_image %>" alt="" style="width: 100px; margin-top: 6px; border-radius: 6px; border: 1px solid var(--card-border);">
+        <br>Yeni bir dosya seçmezsen mevcut korunur.
+      </small>
+    <% } %>
+  </label>
+
+  <label>
+    Proje URL (canlı link)
+    <input type="text" name="project_url" value="<%= project.project_url || '' %>" placeholder="aydinsahin.dev veya https://...">
+  </label>
+
+  <label>
+    GitHub URL
+    <div class="gh-fetch-row">
+      <input type="text" id="github_url_input" name="github_url"
+             value="<%= project.github_url || '' %>"
+             placeholder="github.com/aydinsahin/personalsite">
+      <button type="button" id="gh_fetch_btn" class="gh-fetch-btn">
+        <i class="fab fa-github"></i> GitHub'dan Çek
+      </button>
+    </div>
+    <small id="gh_status" style="min-height: 1.2em; display: block; margin-top: 6px;"></small>
+  </label>
+
+  <label>
+    Teknolojiler
+    <input type="text" name="tech_stack" value="<%= project.tech_stack || '' %>" placeholder="Node.js, Express, MySQL">
+  </label>
+
+  <label>
+    Sıra (küçük sayı üstte)
+    <input type="number" name="display_order" value="<%= project.display_order || 0 %>" min="0">
+  </label>
+
+  <fieldset>
+    <legend>Kullanılan Yetenekler</legend>
+    <% if (skills.length === 0) { %>
+      <p class="text-navy-light text-sm">
+        Önce <a href="/admin/skills">yetenek eklemelisin</a>.
+      </p>
+    <% } else { %>
+      <div class="skills-grid">
+        <% skills.forEach(skill => { %>
+          <label>
+            <input type="checkbox" name="skill_ids" value="<%= skill.id %>" <%= selectedSkillIds.includes(skill.id) ? 'checked' : '' %>>
+            <% if (skill.icon) { %>
+              <img src="<%= skill.icon %>" alt="">
+            <% } %>
+            <span><%= skill.name %></span>
+          </label>
+        <% }); %>
+      </div>
+    <% } %>
+  </fieldset>
+
+  <fieldset>
+    <legend>SEO</legend>
+
+    <label>
+      Meta Title
+      <input type="text" name="meta_title" value="<%= project.meta_title || '' %>">
+    </label>
+
+    <label>
+      Meta Description
+      <textarea name="meta_description" rows="2" maxlength="500"><%= project.meta_description || '' %></textarea>
+    </label>
+
+    <label>
+      OG Image URL
+      <input type="text" name="og_image" value="<%= project.og_image || '' %>">
+    </label>
+  </fieldset>
+
+  <label class="inline-check">
+    <input type="checkbox" name="is_visible" value="1" <%= project.is_visible !== undefined ? (project.is_visible ? 'checked' : '') : 'checked' %>>
+    Görünür (işaretlemezsen sitede gizli)
+  </label>
+
+  <label class="inline-check">
+    <input type="checkbox" name="is_private" value="1" <%= project.is_private ? 'checked' : '' %>>
+    Private repo — GitHub linki yerine "Kod/Demo Talep Et" butonu göster
+  </label>
+
+  <button type="submit"><%= submitLabel %></button>
+</form>
+
+<script>
+// GitHub'dan Çek — form autofill
+(() => {
+  const btn    = document.getElementById('gh_fetch_btn');
+  const input  = document.getElementById('github_url_input');
+  const status = document.getElementById('gh_status');
+
+  function parseGitHubUrl(raw) {
+    if (!raw) return null;
+    const m = raw.trim().match(/github\.com[:/]([\w.-]+)\/([\w.-]+?)(?:\.git|\/|$)/i);
+    return m ? { owner: m[1], repo: m[2] } : null;
+  }
+
+  function fillField(name, value) {
+    if (value === null || value === undefined || value === '') return;
+    const el = document.querySelector(`[name="${name}"]`);
+    if (el) el.value = value;
+  }
+
+  function fillIfEmpty(name, value) {
+    if (value === null || value === undefined || value === '') return;
+    const el = document.querySelector(`[name="${name}"]`);
+    if (el && !el.value.trim()) el.value = value;
+  }
+
+  function slugify(text) {
+    return text.toLowerCase()
+      .replace(/[çğıöşü]/g, c => ({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c]))
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
+  btn.addEventListener('click', async () => {
+    status.textContent = '';
+    status.style.color = 'var(--navy-light)';
+
+    const parsed = parseGitHubUrl(input.value);
+    if (!parsed) {
+      status.textContent = '⚠ Geçerli bir GitHub URL yapıştır (github.com/kullanici/repo)';
+      status.style.color = '#dc2626';
+      return;
+    }
+
+    btn.disabled = true;
+    status.textContent = '⏳ GitHub\'dan çekiliyor...';
+
+    try {
+      const res = await fetch(`/admin/api/github/repo/${parsed.owner}/${parsed.repo}`);
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'Bilinmeyen hata');
+
+      const d = json.data;
+
+      // TITLE dokunma
+      fillField('description', d.readme || d.description);
+      fillField('project_url', d.homepage);
+      if (d.title) fillIfEmpty('slug', slugify(d.title));
+
+      const techParts = [];
+      if (d.language) techParts.push(d.language);
+      if (d.topics?.length) techParts.push(...d.topics);
+      if (techParts.length) fillField('tech_stack', techParts.join(', '));
+
+      status.textContent = `✓ Dolduruldu · ${d.stars}★ · ${d.files.length} dosya${d.readme ? ' · README yerleşti' : ' · README yok'}`;
+      status.style.color = '#15803d';
+    } catch (err) {
+      status.textContent = '✗ Hata: ' + err.message;
+      status.style.color = '#dc2626';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
+</script>

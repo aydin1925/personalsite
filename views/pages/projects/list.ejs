@@ -1,0 +1,86 @@
+<div class="wrap pj-list">
+
+  <header class="page-head">
+    <div class="page-head-eyebrow">
+      Projeler
+      <span class="count">n = <%= projects.length.toString().padStart(2, '0') %> · aktif <%= projects.filter(p => !p.is_private).length.toString().padStart(2, '0') %></span>
+    </div>
+    <h1>İzlerimin <em>arşivi.</em></h1>
+    <p class="lede">
+      İnşa ettim · <strong>deploy</strong> ettim · öğrendim. 2020'den bu yana yayınlanan ticari, kişisel ve öğrenim projelerinden bir seçki.
+    </p>
+  </header>
+
+  <% if (projects.length === 0) { %>
+    <div class="pj-empty">Henüz sergilenen bir proje yok.</div>
+  <% } else { %>
+    <%
+      const feat = projects[0];
+      const rest = projects.slice(1);
+      const featYear = feat.created_at ? new Date(feat.created_at).getFullYear() : '2026';
+      const featIsDev = feat.is_private == 1;
+      const featStack = (feat.tech_stack || '').split(',').map(t => t.trim()).filter(Boolean).slice(0, 5);
+    %>
+
+    <!-- FEATURED PROJECT -->
+    <a href="/projects/<%= feat.slug %>" class="pj-feature">
+      <div class="pj-feature-cover">
+        <span class="pj-feature-cover-label">Öne çıkan</span>
+        <% if (feat.cover_image) { %>
+          <img src="<%= feat.cover_image %>" alt="<%= feat.title %>">
+        <% } %>
+        <span class="pj-feature-cover-num">01</span>
+      </div>
+      <div class="pj-feature-body">
+        <div>
+          <span class="pj-feature-year"><%= featYear %> · <%= featIsDev ? 'Beta · dev' : 'Canlı yayın' %></span>
+          <h2><%= feat.title %></h2>
+          <% if (feat.description) { %>
+            <p class="pj-feature-desc"><%= feat.description.split('\n')[0].substring(0, 220) %></p>
+          <% } %>
+          <% if (featStack.length) { %>
+            <div class="pj-feature-tags">
+              <% featStack.forEach(t => { %><span class="pj-tag"><%= t %></span><% }); %>
+            </div>
+          <% } %>
+        </div>
+        <span class="pj-feature-cta">Projeyi Aç</span>
+      </div>
+    </a>
+
+    <!-- BENTO GRID —  asymmetric sizes -->
+    <% if (rest.length > 0) { %>
+    <div class="pj-bento">
+      <% rest.forEach((project, i) => {
+           const year = project.created_at ? new Date(project.created_at).getFullYear() : '2026';
+           const isDev = project.is_private == 1;
+           const stackList = (project.tech_stack || '').split(',').map(t => t.trim()).filter(Boolean).slice(0, 3);
+           // Bento size pattern: lg, md, sm, sm, wide, tall, lg, md, sm, sm, wide, ...
+           const sizes = ['size-lg', 'size-md', 'size-sm', 'size-sm', 'size-wide', 'size-tall'];
+           const size = sizes[i % sizes.length];
+      %>
+      <a href="/projects/<%= project.slug %>" class="pj-card <%= size %>">
+        <div class="pj-card-img">
+          <% if (project.cover_image) { %>
+            <img src="<%= project.cover_image %>" alt="<%= project.title %>">
+          <% } %>
+        </div>
+        <div class="pj-card-top">
+          <span class="pj-card-status <%= isDev ? 'dev' : 'live' %>"><%= isDev ? 'Beta' : 'Canlı' %></span>
+          <span class="pj-card-year"><%= year %></span>
+        </div>
+        <div class="pj-card-body">
+          <h3><%= project.title %></h3>
+          <% if (stackList.length) { %>
+            <div class="pj-card-stack">
+              <% stackList.forEach(t => { %><span><%= t %></span><% }); %>
+            </div>
+          <% } %>
+        </div>
+      </a>
+      <% }); %>
+    </div>
+    <% } %>
+  <% } %>
+
+</div>

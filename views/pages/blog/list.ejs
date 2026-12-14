@@ -1,0 +1,72 @@
+<div class="wrap blog-list">
+
+  <header class="page-head">
+    <div class="page-head-eyebrow">
+      Blog
+      <span class="count">n = <%= (posts || []).length.toString().padStart(2, '0') %></span>
+    </div>
+    <h1>Ne <em>düşünüyorum.</em></h1>
+    <p class="lede">
+      Yazılım, mimari, öğrenme süreçleri ve arada bir dünya işleri. Yavaş yazıyorum, sık değil — ama yazdığımda uzun düşünüp yazıyorum.
+    </p>
+  </header>
+
+  <% if (!posts || posts.length === 0) { %>
+    <div class="pj-empty">Henüz yayınlanmış bir yazı yok.</div>
+  <% } else { %>
+    <%
+      const feat = posts[0];
+      const rest = posts.slice(1);
+      const featDate = feat.published_at ? new Date(feat.published_at) : new Date();
+      const monthNames = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+      const monthShort = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+    %>
+
+    <!-- FEATURED POST — magazine hero -->
+    <a href="/blog/<%= feat.slug %>" class="blog-feature">
+      <div class="blog-feature-visual">
+        <span class="blog-feature-num">01</span>
+      </div>
+      <div class="blog-feature-body">
+        <div>
+          <div class="blog-feature-eyebrow">
+            <span>Öne çıkan</span>
+            <span class="blog-feature-date"><%= featDate.getDate() %> <%= monthNames[featDate.getMonth()] %> <%= featDate.getFullYear() %></span>
+          </div>
+          <h2><%= feat.title %></h2>
+          <% if (feat.excerpt) { %>
+            <p class="blog-feature-excerpt"><%= feat.excerpt %></p>
+          <% } %>
+        </div>
+        <span class="blog-feature-cta">Yazıyı Oku</span>
+      </div>
+    </a>
+
+    <!-- REST — zine cards -->
+    <% if (rest.length > 0) { %>
+    <div class="blog-zine">
+      <% rest.forEach((post, i) => {
+           const d = post.published_at ? new Date(post.published_at) : new Date();
+           const wordCount = (post.content || '').split(/\s+/).length;
+           const readTime = Math.max(1, Math.ceil(wordCount / 200));
+           const num = String(i + 2).padStart(2, '0');
+      %>
+      <a href="/blog/<%= post.slug %>" class="blog-zine-card">
+        <span class="blog-zine-num"><%= num %></span>
+        <div class="blog-zine-meta">
+          <span class="date"><%= d.getDate() %> <%= monthShort[d.getMonth()] %> <%= d.getFullYear() %></span>
+          <span class="sep">·</span>
+          <span class="read"><%= readTime %> dk okuma</span>
+        </div>
+        <h2><%= post.title %></h2>
+        <% if (post.excerpt) { %>
+          <p><%= post.excerpt %></p>
+        <% } %>
+        <span class="blog-zine-arrow">Oku</span>
+      </a>
+      <% }); %>
+    </div>
+    <% } %>
+  <% } %>
+
+</div>

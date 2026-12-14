@@ -1,0 +1,19 @@
+<article class="article">
+
+  <a href="/blog" class="article-back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Blog
+  </a>
+
+  <div class="article-date">
+    <% const d = post.published_at ? new Date(post.published_at) : new Date(); %>
+    <%= d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' }) %>
+  </div>
+
+  <h1><%= post.title %></h1>
+
+  <div class="article-content">
+    <%- post.content %>
+  </div>
+
+</article>

@@ -1,0 +1,71 @@
+<div class="page-header">
+  <div class="corporate-label"><div class="line"></div> İLETİŞİM KUTUSU</div>
+  <h2 class="page-title">Mesajlar</h2>
+  <p class="page-desc">Contact formundan gelen tüm mesajlar.</p>
+</div>
+
+<% if (msg) { %>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mesajlar = { deleted: 'Mesaj silindi.' };
+      Swal.fire({
+        icon: 'success',
+        title: mesajlar['<%= msg %>'] || 'İşlem başarılı',
+        toast: true, position: 'top-end',
+        showConfirmButton: false, timer: 2500, timerProgressBar: true
+      });
+      history.replaceState({}, '', '/admin/messages');
+    });
+  </script>
+<% } %>
+
+<% if (messages.length === 0) { %>
+  <div class="empty-state">
+    <i class="fas fa-envelope-open text-2xl mb-3 block text-accent"></i>
+    Henüz mesaj yok.
+  </div>
+<% } else { %>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Durum</th>
+        <th>İsim</th>
+        <th>E-posta</th>
+        <th>Konu</th>
+        <th>Tarih</th>
+        <th>İşlem</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% messages.forEach(m => { %>
+        <tr class="<%= !m.is_read ? 'is-unread' : '' %>">
+          <td>
+            <% if (!m.is_read) { %>
+              <span class="badge badge-accent">Yeni</span>
+            <% } else { %>
+              <span class="badge badge-muted">Okundu</span>
+            <% } %>
+          </td>
+          <td class="font-semibold"><%= m.name %></td>
+          <td class="text-sm">
+            <a href="mailto:<%= m.email %>" class="link"><%= m.email %></a>
+          </td>
+          <td><%= m.subject || '—' %></td>
+          <td class="text-navy-light text-sm">
+            <%= new Date(m.created_at).toLocaleString('tr-TR') %>
+          </td>
+          <td>
+            <div class="row-actions">
+              <a href="/admin/messages/<%= m.id %>" class="link">Görüntüle</a>
+              <span class="separator">·</span>
+              <form action="/admin/messages/<%= m.id %>/delete" method="POST" class="js-delete-form">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="link-danger">Sil</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>

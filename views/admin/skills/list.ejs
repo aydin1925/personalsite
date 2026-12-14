@@ -1,0 +1,84 @@
+<div class="page-header">
+  <div class="page-header-row">
+    <div>
+      <div class="corporate-label"><div class="line"></div> YETENEK ENVANTERİ</div>
+      <h2 class="page-title">Yetenekler</h2>
+      <p class="page-desc">Sitede gösterilen teknoloji ve araç logoları.</p>
+    </div>
+    <a href="/admin/skills/new" class="btn-accent">
+      <i class="fas fa-plus"></i> Yeni Yetenek
+    </a>
+  </div>
+</div>
+
+<% if (msg) { %>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mesajlar = {
+        created: 'Yetenek eklendi.',
+        updated: 'Yetenek güncellendi.',
+        deleted: 'Yetenek silindi.'
+      };
+      Swal.fire({
+        icon: 'success',
+        title: mesajlar['<%= msg %>'] || 'İşlem başarılı',
+        toast: true, position: 'top-end',
+        showConfirmButton: false, timer: 2500, timerProgressBar: true
+      });
+      history.replaceState({}, '', '/admin/skills');
+    });
+  </script>
+<% } %>
+
+<% if (skills.length === 0) { %>
+  <div class="empty-state">
+    <i class="fas fa-code text-2xl mb-3 block text-accent"></i>
+    Henüz yetenek yok.
+  </div>
+<% } else { %>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Logo</th>
+        <th>Ad</th>
+        <th>Kategori</th>
+        <th>Sıra</th>
+        <th>Durum</th>
+        <th>İşlem</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% skills.forEach(skill => { %>
+        <tr>
+          <td>
+            <% if (skill.icon) { %>
+              <img src="<%= skill.icon %>" alt="" class="table-icon-thumb">
+            <% } else { %>
+              <span class="text-navy-light">—</span>
+            <% } %>
+          </td>
+          <td class="font-semibold"><%= skill.name %></td>
+          <td class="text-navy-light"><%= skill.category || '—' %></td>
+          <td><%= skill.display_order %></td>
+          <td>
+            <% if (skill.is_visible) { %>
+              <span class="badge badge-success">Görünür</span>
+            <% } else { %>
+              <span class="badge badge-muted">Gizli</span>
+            <% } %>
+          </td>
+          <td>
+            <div class="row-actions">
+              <a href="/admin/skills/<%= skill.id %>/edit" class="link">Düzenle</a>
+              <span class="separator">·</span>
+              <form action="/admin/skills/<%= skill.id %>/delete" method="POST" class="js-delete-form">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="link-danger">Sil</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>

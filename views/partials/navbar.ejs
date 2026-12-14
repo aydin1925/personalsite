@@ -1,0 +1,17 @@
+<nav class="top">
+  <a href="/" class="brand">
+    <span class="brand-mark">A</span>
+    <span class="brand-name">aydinsahin<em>.dev</em></span>
+  </a>
+  <div class="nav-links">
+    <a href="/" class="<%= (typeof activeNav !== 'undefined' && activeNav === 'home') ? 'active' : '' %>">Ana Sayfa</a>
+    <a href="/about" class="<%= (typeof activeNav !== 'undefined' && activeNav === 'about') ? 'active' : '' %>">Hakkımda</a>
+    <a href="/projects" class="<%= (typeof activeNav !== 'undefined' && activeNav === 'projects') ? 'active' : '' %>">Projeler</a>
+    <a href="/skills" class="<%= (typeof activeNav !== 'undefined' && activeNav === 'skills') ? 'active' : '' %>">Yetenekler</a>
+    <a href="/blog" class="<%= (typeof activeNav !== 'undefined' && activeNav === 'blog') ? 'active' : '' %>">Blog</a>
+  </div>
+  <a href="/contact" class="nav-cta">
+    <kbd>⌘K</kbd>
+    <span>İletişim</span>
+  </a>
+</nav>

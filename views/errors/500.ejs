@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bir şeyler ters gitti — Aydın Şahin</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="maintenance">
+    <div class="maintenance-inner">
+      <div class="mark" style="font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: 44px;">500</div>
+      <h1>Bir şeyler <em>ters gitti.</em></h1>
+      <p>
+        Sunucu tarafında beklenmedik bir hata oluştu. Kayıtlara düştü — kısa süre içinde bakacağım.
+        Bu arada ana sayfaya dönebilir ya da bir süre sonra tekrar deneyebilirsin.
+      </p>
+      <p>
+        <a href="/">Ana sayfaya dön →</a>
+      </p>
+
+      <% if (typeof showStack !== 'undefined' && showStack && typeof errMessage !== 'undefined') { %>
+        <!-- DEV mode — hata detayi -->
+        <details style="margin-top: 32px; text-align: left; max-width: 760px; margin-left: auto; margin-right: auto;">
+          <summary style="cursor: pointer; font-family: var(--f-mono); font-size: 12px; color: var(--brass); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; padding: 8px 0;">
+            Dev · Stack trace
+          </summary>
+          <pre style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; font-family: var(--f-mono); font-size: 12px; color: var(--text-mid); line-height: 1.55; overflow-x: auto; margin-top: 12px;"><%= errMessage %><% if (typeof errStack !== 'undefined' && errStack) { %>
+
+<%= errStack %><% } %></pre>
+        </details>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="/js/admin.js" defer></script>
+  <script src="/vendor/three.min.js" defer></script>
+  <script src="/vendor/globe.gl.min.js" defer></script>
+  <script src="/js/globe.js" defer></script>
+</head>
+<body>
+  <% if (isAdmin && maintenanceActive) { %>
+    <div class="admin-notice">
+      🛠 Bakım modu aktif — ziyaretçiler bakım sayfası görüyor.
+      <a href="/admin/settings">Ayarlar</a>
+    </div>
+  <% } %>
+
+  <!-- SYS BAR -->
+  <div class="sysbar">
+    <div class="l">
+      <span class="status">SYS ONLINE</span>
+      <span>UPTIME <b>99.98%</b></span>
+      <span class="hide-mobile">BUILD <b>2026.09.16</b></span>
+    </div>
+    <div class="r">
+      <span class="hide-mobile">RESPONSE <b class="brass">&lt; 24h</b></span>
+      <span class="hide-mobile">REGION <b>TR · UTC+3</b></span>
+      <span>COMMIT <b class="brass">3f7a9b2</b></span>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">
+        <span>YENİ PROJELERE AÇIĞIM · <em>Ekim 2026</em></span>
+        <span class="sep">✦</span>
+        <span>BACKEND · <em>Node.js · PHP</em></span>
+        <span class="sep">✦</span>
+        <span>MOBİL · <em>Flutter</em></span>
+        <span class="sep">✦</span>
+        <span>ŞU AN İNŞA EDİYOR · <em>aydinsahin.dev</em></span>
+        <span class="sep">✦</span>
+        <span>03 PROJE CANLI · <em>4+ yıl deneyim</em></span>
+        <span class="sep">✦</span>
+      </span>
+      <span class="ticker-item">
+        <span>YENİ PROJELERE AÇIĞIM · <em>Ekim 2026</em></span>
+        <span class="sep">✦</span>
+        <span>BACKEND · <em>Node.js · PHP</em></span>
+        <span class="sep">✦</span>
+        <span>MOBİL · <em>Flutter</em></span>
+        <span class="sep">✦</span>
+        <span>ŞU AN İNŞA EDİYOR · <em>aydinsahin.dev</em></span>
+        <span class="sep">✦</span>
+        <span>03 PROJE CANLI · <em>4+ yıl deneyim</em></span>
+        <span class="sep">✦</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- SIDE VERTICAL LABEL -->
+  <div class="side-label">
+    <span>AYDINSAHIN.DEV — REV. <b>012</b></span>
+  </div>
+
+  <%- include('../partials/navbar') %>
+
+  <main>
+    <%- body %>
+  </main>
+
+  <!-- MINI FOOTER -->
+  <footer class="mini-footer">
+    <div class="mini-footer-main">
+      <a href="/" class="mf-brand">
+        <span class="mf-brand-mark">A</span>
+        aydinsahin<em>.dev</em>
+      </a>
+      <div class="mf-tag">
+        Backend &amp; Full-stack · <span class="brass">Ekim '26'da müsait</span>
+      </div>
+      <div class="mf-links">
+        <a href="/">Ana Sayfa</a>
+        <a href="/about">Hakkımda</a>
+        <a href="/projects">Projeler</a>
+        <a href="/blog">Blog</a>
+      </div>
+      <a href="mailto:info@aydinsahin.dev" class="mf-mail">
+        info@aydinsahin.dev
+      </a>
+    </div>
+
+    <div class="mini-footer-bar">
+      <div class="l">
+        <span>© <b>MMXXVI</b> Aydın Şahin</span>
+        <span class="sep">·</span>
+        <span>Tüm hakları saklıdır</span>
+      </div>
+      <div class="r">
+        <span>v<b class="brass">3.0.0</b></span>
+        <span class="sep">·</span>
+        <span>commit <b>3f7a9b2</b></span>
+        <span class="sep">·</span>
+        <span>Node.js <b>v24</b></span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

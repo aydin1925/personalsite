@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> · Admin</title>
+
+  <!-- Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Tailwind Play CDN (build-step yok, admin paneli için yeterli) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config — ProTesvik paleti
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0f172a', light: '#475569' },
+            accent: { DEFAULT: '#fb923c', hover: '#f97316' },
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="/js/admin.js" defer></script>
+</head>
+<body>
+
+  <% if (isAdmin && maintenanceActive) { %>
+    <div class="maintenance-banner">
+      <i class="fas fa-tools mr-2"></i>
+      Bakım modu aktif — ziyaretçiler bakım sayfası görüyor.
+      <a href="/admin/settings">Ayarlar</a>
+    </div>
+  <% } %>
+
+  <%- include('../partials/adminSidebar') %>
+
+  <div class="admin-main-wrapper">
+    <%- body %>
+  </div>
+
+</body>
+</html>

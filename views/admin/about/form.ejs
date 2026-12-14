@@ -1,0 +1,81 @@
+<div class="page-header">
+  <div class="page-header-row">
+    <div>
+      <div class="corporate-label"><div class="line"></div> KİMLİK</div>
+      <h2 class="page-title">Hakkımda + CV</h2>
+      <p class="page-desc">Hakkımda bölümünün içeriği ve TR/EN CV dosyaları.</p>
+    </div>
+    <a href="/about" target="_blank" class="btn-outline-navy">
+      <i class="fas fa-external-link-alt"></i> Sitede Görüntüle
+    </a>
+  </div>
+</div>
+
+<% if (msg) { %>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Swal.fire({
+        icon: 'success',
+        title: 'Kaydedildi',
+        toast: true, position: 'top-end',
+        showConfirmButton: false, timer: 2500, timerProgressBar: true
+      });
+      history.replaceState({}, '', '/admin/about');
+    });
+  </script>
+<% } %>
+
+<form action="/admin/about?_csrf=<%= encodeURIComponent(csrfToken) %>" method="POST" enctype="multipart/form-data">
+
+  <fieldset>
+    <legend>İçerik</legend>
+
+    <label>
+      Hakkımda metni
+      <small>HTML kullanabilirsin: &lt;p&gt;, &lt;br&gt;, &lt;strong&gt;, &lt;a href&gt; vs.</small>
+      <textarea name="about_content" rows="14" style="font-family: ui-monospace, monospace; font-size: 13.5px;"><%= settings.about_content || '' %></textarea>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>CV — Türkçe</legend>
+
+    <% if (settings.cv_tr_url) { %>
+      <p class="text-sm mb-3">
+        <i class="fas fa-file-pdf text-accent mr-1"></i>
+        Mevcut: <a href="<%= settings.cv_tr_url %>" target="_blank" class="link"><%= settings.cv_tr_url %></a>
+      </p>
+      <label class="inline-check" style="color: #dc2626 !important;">
+        <input type="checkbox" name="delete_cv_tr" value="1">
+        Mevcut CV'yi sil
+      </label>
+    <% } %>
+
+    <label>
+      Yeni PDF yükle
+      <input type="file" name="cv_tr" accept="application/pdf">
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>CV — English</legend>
+
+    <% if (settings.cv_en_url) { %>
+      <p class="text-sm mb-3">
+        <i class="fas fa-file-pdf text-accent mr-1"></i>
+        Current: <a href="<%= settings.cv_en_url %>" target="_blank" class="link"><%= settings.cv_en_url %></a>
+      </p>
+      <label class="inline-check" style="color: #dc2626 !important;">
+        <input type="checkbox" name="delete_cv_en" value="1">
+        Delete current CV
+      </label>
+    <% } %>
+
+    <label>
+      Upload new PDF
+      <input type="file" name="cv_en" accept="application/pdf">
+    </label>
+  </fieldset>
+
+  <button type="submit">Kaydet</button>
+</form>

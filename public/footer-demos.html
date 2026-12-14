@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AydınŞahin.dev İletişim Bölümü Tasarım Alternatifleri</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tn-bg:       #E8EFE9;
+            --tn-surface:  #F5F8F5;
+            --tn-border:   rgba(26, 35, 24, 0.10);
+            --tn-text:     #1A2318;
+            --tn-muted:    #5F6B62;
+            --tn-coral:    #10B981;
+            --tn-coral-2:  #059669;
+            --tn-cyan:     #14B8A6;
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', Consolas, monospace;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--tn-bg);
+            font-family: var(--font-sans);
+            color: var(--tn-text);
+        }
+
+        .demo-nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(245, 248, 245, 0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--tn-border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .demo-nav-title { font-weight: 800; font-size: 1.1rem; }
+        .demo-nav-tabs { display: flex; gap: 8px; }
+        .demo-nav-tabs a {
+            color: var(--tn-muted); text-decoration: none; font-size: 0.85rem; font-weight: 700;
+            padding: 6px 14px; border-radius: 8px; background: #FFFFFF; border: 1px solid var(--tn-border);
+        }
+        .demo-nav-tabs a:hover { color: #FFF; background: var(--tn-coral); border-color: var(--tn-coral); }
+
+        .demo-header { text-align: center; padding: 40px 20px 20px; }
+        .demo-header h1 { font-size: 2.2rem; font-weight: 800; margin: 0 0 8px 0; letter-spacing: -0.02em; }
+        .demo-header p { color: var(--tn-muted); font-size: 1rem; margin: 0; }
+
+        .demo-divider {
+            margin: 50px auto 30px auto; text-align: center; max-width: 1140px; position: relative;
+        }
+        .demo-divider::before {
+            content: ''; position: absolute; top: 50%; left: 20px; right: 20px; height: 1px; background: var(--tn-border); z-index: 1;
+        }
+        .demo-divider span {
+            position: relative; z-index: 2; background: var(--tn-bg); padding: 8px 24px; font-weight: 800;
+            color: var(--tn-text); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; border-radius: 20px; border: 1px solid var(--tn-border);
+        }
+
+        .footer-wrap { max-width: 1140px; margin: 0 auto; padding: 10px 24px 50px; }
+
+        .cta-row {
+            display: flex; justify-content: space-between; align-items: center;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(20, 184, 166, 0.06) 100%);
+            border-radius: 20px; padding: 24px 32px; margin-bottom: 36px; gap: 20px; flex-wrap: wrap;
+        }
+        .cta-text h2 { margin: 0 0 4px 0; font-size: 1.5rem; font-weight: 800; }
+        .cta-text p { margin: 0; color: var(--tn-muted); font-size: 0.95rem; }
+        .cta-btn {
+            display: inline-flex; align-items: center; gap: 8px; background: var(--tn-coral); color: #FFF;
+            font-weight: 800; font-size: 14px; padding: 12px 24px; border-radius: 12px; text-decoration: none;
+        }
+
+        .main-row {
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; margin-bottom: 32px; flex-wrap: wrap;
+        }
+        .brand-col { max-width: 480px; }
+        .brand-hdr { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+        .mono { width: 44px; height: 44px; border-radius: 12px; background: var(--tn-coral); color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; }
+        .b-title { font-size: 20px; font-weight: 800; margin: 0; } .b-title span { color: var(--tn-coral); }
+        .b-tag { font-size: 12px; color: var(--tn-muted); font-family: var(--font-mono); }
+        .b-desc { color: var(--tn-muted); font-size: 14px; line-height: 1.6; margin: 0; }
+
+        /* ---------------------------------------------------- */
+        /* İLETİŞİM ALTERNATİF 1: ZÜMRÜT KAPSÜL BUTONLAR */
+        /* ---------------------------------------------------- */
+        .contact-alt-1 {
+            display: flex; flex-direction: column; gap: 10px; min-width: 300px;
+        }
+        .alt1-mail-btn {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 18px; background: #FFFFFF; border: 1.5px solid var(--tn-border);
+            border-radius: 14px; color: var(--tn-text); text-decoration: none; font-weight: 700; font-size: 13.5px; transition: all 220ms ease;
+        }
+        .alt1-mail-btn:hover {
+            border-color: var(--tn-coral); color: var(--tn-coral); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15);
+        }
+        .alt1-socials { display: flex; gap: 8px; }
+        .alt1-soc-btn {
+            flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px 14px; background: #FFFFFF; border: 1px solid var(--tn-border);
+            border-radius: 12px; color: var(--tn-text); font-weight: 700; font-size: 13px; text-decoration: none; transition: all 200ms ease;
+        }
+        .alt1-soc-btn:hover { border-color: var(--tn-coral); color: var(--tn-coral); transform: translateY(-2px); }
+
+        /* ---------------------------------------------------- */
+        /* İLETİŞİM ALTERNATİF 2: MİNİMAL İKON ROZETLERİ (İKON ODAKLI) */
+        /* ---------------------------------------------------- */
+        .contact-alt-2 {
+            display: flex; flex-direction: column; gap: 12px; align-items: flex-end;
+        }
+        .alt2-email-link {
+            font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--tn-coral);
+            text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .alt2-email-link:hover { text-decoration: underline; }
+        .alt2-icons { display: flex; gap: 10px; }
+        .alt2-icon-badge {
+            width: 40px; height: 40px; border-radius: 12px; background: rgba(16, 185, 129, 0.1);
+            color: var(--tn-coral-2); display: flex; align-items: center; justify-content: center;
+            font-size: 16px; text-decoration: none; transition: all 220ms ease; border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .alt2-icon-badge:hover {
+            background: var(--tn-coral); color: #FFFFFF; transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 18px rgba(16, 185, 129, 0.3);
+        }
+
+        /* ---------------------------------------------------- */
+        /* İLETİŞİM ALTERNATİF 3: HAP (PILL) ÇİPLERİ */
+        /* ---------------------------------------------------- */
+        .contact-alt-3 { display: flex; gap: 10px; flex-wrap: wrap; }
+        .alt3-chip {
+            display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+            border-radius: 20px; background: #FFFFFF; border: 1px solid var(--tn-border);
+            color: var(--tn-text); font-weight: 700; font-size: 13px; text-decoration: none; transition: all 200ms ease;
+        }
+        .alt3-chip i { color: var(--tn-coral); }
+        .alt3-chip:hover {
+            background: var(--tn-coral); color: #FFFFFF; border-color: var(--tn-coral); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+        }
+        .alt3-chip:hover i { color: #FFFFFF; }
+
+        .bottom-bar {
+            display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--tn-border);
+            padding-top: 20px; margin-top: 10px; flex-wrap: wrap; gap: 15px; font-size: 12.5px; color: var(--tn-muted);
+        }
+        .b-quote { font-weight: 600; color: var(--tn-text); }
+        .b-author { color: var(--tn-coral); font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-left: 6px; }
+        .b-copy { font-family: var(--font-mono); font-size: 12px; } .b-copy i { color: var(--tn-coral); }
+    </style>
+</head>
+<body>
+
+    <div class="demo-nav-bar">
+        <div class="demo-nav-title">İletişim Bölümü Tasarım Alternatifleri</div>
+        <div class="demo-nav-tabs">
+            <a href="#alt1">1. Zümrüt Kapsül</a>
+            <a href="#alt2">2. İkon Rozetleri</a>
+            <a href="#alt3">3. Hap (Pill) Çipleri</a>
+        </div>
+    </div>
+
+    <div class="demo-header">
+        <h1>İletişim Bölümü İçin 3 Farklı Tasarım Seçeneği</h1>
+        <p>Aşağıdaki alternatifleri inceleyerek en çok beğendiğin iletişim tasarımını seçebilirsin.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ALTERNATİF 1: ZÜMRÜT KAPSÜL BUTONLAR -->
+    <!-- ============================================================ -->
+    <div class="demo-divider" id="alt1"><span>1. ZÜMRÜT KAPSÜL BUTONLAR (KARTLI & ZARİF)</span></div>
+    
+    <div class="footer-wrap">
+        <footer>
+            <div class="cta-row">
+                <div class="cta-text">
+                    <h2>Bir projen mi var? Birlikte çalışalım.</h2>
+                    <p>Fikirlerinizi ölçeklenebilir backend sistemlerine dönüştürelim.</p>
+                </div>
+                <a href="/contact" class="cta-btn">İletişime Geç <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="main-row">
+                <div class="brand-col">
+                    <div class="brand-hdr">
+                        <div class="mono">A</div>
+                        <div>
+                            <div class="b-title">Aydın <span>Şahin</span></div>
+                            <div class="b-tag">Yazılım Geliştirici · 2026</div>
+                        </div>
+                    </div>
+                    <p class="b-desc">Kod önce insan için. Node.js ve modern backend mimarisi ile yüksek performanslı sistemler geliştiriyorum.</p>
+                </div>
+
+                <!-- İLETİŞİM ALTERNATİF 1 -->
+                <div class="contact-alt-1">
+                    <a href="mailto:info@aydinsahin.dev" class="alt1-mail-btn">
+                        <span><i class="far fa-envelope text-emerald-500 mr-2"></i> info@aydinsahin.dev</span>
+                        <i class="fas fa-arrow-right text-xs text-emerald-500"></i>
+                    </a>
+                    <div class="alt1-socials">
+                        <a href="https://github.com/aydin1925" target="_blank" class="alt1-soc-btn"><i class="fab fa-github"></i> GitHub ↗</a>
+                        <a href="https://linkedin.com/in/aydinsahin1925" target="_blank" class="alt1-soc-btn"><i class="fab fa-linkedin"></i> LinkedIn ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-bar">
+                <div class="b-quote">"Türk mühendislerinin alnında, Cumhuriyet istikbalini aydınlatan ışık parlar." <span class="b-author">— M.K. ATATÜRK</span></div>
+                <div class="b-copy">© 2026 Aydın Şahin. Designed & Engineered with <i class="fas fa-heart"></i></div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ALTERNATİF 2: MİNİMAL İKON ROZETLERİ -->
+    <!-- ============================================================ -->
+    <div class="demo-divider" id="alt2"><span>2. MİNİMAL İKON ROZETLERİ (İKON ODAKLI & DİNAMİK)</span></div>
+    
+    <div class="footer-wrap">
+        <footer>
+            <div class="main-row">
+                <div class="brand-col">
+                    <div class="brand-hdr">
+                        <div class="mono">A</div>
+                        <div>
+                            <div class="b-title">Aydın <span>Şahin</span></div>
+                            <div class="b-tag">Yazılım Geliştirici · 2026</div>
+                        </div>
+                    </div>
+                    <p class="b-desc">Kod önce insan için. Node.js ve modern backend mimarisi ile yüksek performanslı sistemler geliştiriyorum.</p>
+                </div>
+
+                <!-- İLETİŞİM ALTERNATİF 2 -->
+                <div class="contact-alt-2">
+                    <a href="mailto:info@aydinsahin.dev" class="alt2-email-link">
+                        info@aydinsahin.dev <i class="fas fa-external-link-alt text-xs"></i>
+                    </a>
+                    <div class="alt2-icons">
+                        <a href="mailto:info@aydinsahin.dev" title="E-posta Gönder" class="alt2-icon-badge"><i class="far fa-envelope"></i></a>
+                        <a href="https://github.com/aydin1925" target="_blank" title="GitHub" class="alt2-icon-badge"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/aydinsahin1925" target="_blank" title="LinkedIn" class="alt2-icon-badge"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://instagram.com/aydinsahin.dev" target="_blank" title="Instagram" class="alt2-icon-badge"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-bar">
+                <div class="b-quote">"Türk mühendislerinin alnında, Cumhuriyet istikbalini aydınlatan ışık parlar." <span class="b-author">— M.K. ATATÜRK</span></div>
+                <div class="b-copy">© 2026 Aydın Şahin. Designed & Engineered with <i class="fas fa-heart"></i></div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ALTERNATİF 3: HAP (PILL) ÇİPLERİ -->
+    <!-- ============================================================ -->
+    <div class="demo-divider" id="alt3"><span>3. HAP (PILL) ÇİPLERİ (YENİ NESİL MİNİMAL)</span></div>
+    
+    <div class="footer-wrap">
+        <footer>
+            <div class="main-row">
+                <div class="brand-col">
+                    <div class="brand-hdr">
+                        <div class="mono">A</div>
+                        <div>
+                            <div class="b-title">Aydın <span>Şahin</span></div>
+                            <div class="b-tag">Yazılım Geliştirici · 2026</div>
+                        </div>
+                    </div>
+                    <p class="b-desc">Kod önce insan için. Node.js ve modern backend mimarisi ile yüksek performanslı sistemler geliştiriyorum.</p>
+                </div>
+
+                <!-- İLETİŞİM ALTERNATİF 3 -->
+                <div class="contact-alt-3">
+                    <a href="mailto:info@aydinsahin.dev" class="alt3-chip"><i class="far fa-envelope"></i> E-posta</a>
+                    <a href="https://github.com/aydin1925" target="_blank" class="alt3-chip"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://linkedin.com/in/aydinsahin1925" target="_blank" class="alt3-chip"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                    <a href="https://instagram.com/aydinsahin.dev" target="_blank" class="alt3-chip"><i class="fab fa-instagram"></i> Instagram</a>
+                </div>
+            </div>
+
+            <div class="bottom-bar">
+                <div class="b-quote">"Türk mühendislerinin alnında, Cumhuriyet istikbalini aydınlatan ışık parlar." <span class="b-author">— M.K. ATATÜRK</span></div>
+                <div class="b-copy">© 2026 Aydın Şahin. Designed & Engineered with <i class="fas fa-heart"></i></div>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<div class="page-header">
+  <div class="page-header-row">
+    <div>
+      <div class="corporate-label"><div class="line"></div> BLOG YÖNETİMİ</div>
+      <h2 class="page-title">Blog Yazıları</h2>
+      <p class="page-desc">Yazıları yayına al, düzenle veya kaldır.</p>
+    </div>
+    <a href="/admin/posts/new" class="btn-accent">
+      <i class="fas fa-plus"></i> Yeni Yazı
+    </a>
+  </div>
+</div>
+
+<% if (msg) { %>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mesajlar = {
+        created: 'Yazı oluşturuldu.',
+        updated: 'Yazı güncellendi.',
+        deleted: 'Yazı silindi.'
+      };
+      Swal.fire({
+        icon: 'success',
+        title: mesajlar['<%= msg %>'] || 'İşlem başarılı',
+        toast: true, position: 'top-end',
+        showConfirmButton: false, timer: 2500, timerProgressBar: true
+      });
+      history.replaceState({}, '', '/admin/posts');
+    });
+  </script>
+<% } %>
+
+<% if (posts.length === 0) { %>
+  <div class="empty-state">
+    <i class="fas fa-pen-fancy text-2xl mb-3 block text-accent"></i>
+    Henüz yazı yok. Yukarıdan yeni bir yazı ekleyebilirsin.
+  </div>
+<% } else { %>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Başlık</th>
+        <th>Slug</th>
+        <th>Durum</th>
+        <th>Tarih</th>
+        <th>İşlem</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% posts.forEach(post => { %>
+        <tr>
+          <td>
+            <a href="/blog/<%= post.slug %>" target="_blank" class="link"><%= post.title %></a>
+          </td>
+          <td class="text-navy-light text-sm"><%= post.slug %></td>
+          <td>
+            <% if (post.published) { %>
+              <span class="badge badge-success">Yayında</span>
+            <% } else { %>
+              <span class="badge badge-muted">Taslak</span>
+            <% } %>
+          </td>
+          <td class="text-navy-light text-sm">
+            <%= new Date(post.created_at).toLocaleDateString('tr-TR') %>
+          </td>
+          <td>
+            <div class="row-actions">
+              <a href="/admin/posts/<%= post.id %>/edit" class="link">Düzenle</a>
+              <span class="separator">·</span>
+              <form action="/admin/posts/<%= post.id %>/delete" method="POST" class="js-delete-form">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="link-danger">Sil</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>

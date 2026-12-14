@@ -1,0 +1,60 @@
+<a href="/admin/skills" class="back-link">
+  <i class="fas fa-arrow-left"></i> Yetenek listesine dön
+</a>
+
+<div class="page-header">
+  <div class="corporate-label"><div class="line"></div> YETENEK</div>
+  <h2 class="page-title"><%= title %></h2>
+</div>
+
+<% if (error) { %>
+  <div class="alert alert-danger">
+    <i class="fas fa-exclamation-triangle"></i>
+    <%= error %>
+  </div>
+<% } %>
+
+<form action="<%= action %><%= action.includes('?') ? '&' : '?' %>_csrf=<%= encodeURIComponent(csrfToken) %>" method="POST" enctype="multipart/form-data">
+
+  <label>
+    Ad *
+    <input type="text" name="name" required value="<%= skill.name || '' %>">
+  </label>
+
+  <label>
+    Kategori
+    <input type="text" name="category" value="<%= skill.category || '' %>" list="category-suggestions">
+    <datalist id="category-suggestions">
+      <option value="Backend">
+      <option value="Frontend">
+      <option value="Database">
+      <option value="DevOps">
+      <option value="Tools">
+      <option value="Diller">
+    </datalist>
+  </label>
+
+  <label>
+    Logo (PNG/SVG önerilir)
+    <input type="file" name="icon" accept="image/*">
+    <% if (skill.icon) { %>
+      <small>
+        Mevcut:
+        <img src="<%= skill.icon %>" alt="" style="width: 40px; height: 40px; object-fit: contain; background: #fff; padding: 4px; border-radius: 6px; border: 1px solid var(--card-border); vertical-align: middle; margin-left: 6px;">
+        <br>Yeni dosya seçmezsen mevcut korunur.
+      </small>
+    <% } %>
+  </label>
+
+  <label>
+    Sıra (küçük sayı üstte)
+    <input type="number" name="display_order" value="<%= skill.display_order || 0 %>" min="0">
+  </label>
+
+  <label class="inline-check">
+    <input type="checkbox" name="is_visible" value="1" <%= skill.is_visible !== undefined ? (skill.is_visible ? 'checked' : '') : 'checked' %>>
+    Görünür
+  </label>
+
+  <button type="submit"><%= submitLabel %></button>
+</form>

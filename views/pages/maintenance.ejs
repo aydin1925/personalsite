@@ -1,0 +1,14 @@
+<div class="maintenance">
+  <div class="maintenance-inner">
+    <div class="mark">🛠</div>
+    <h1>Site şu anda <em>bakımda.</em></h1>
+    <p>
+      Site geçici olarak güncelleme aşamasında. Kısa süre içinde tekrar erişilebilir olacak. Sabrın için teşekkürler.
+    </p>
+    <% if (typeof contactEmail !== 'undefined' && contactEmail) { %>
+      <p>
+        Acil durum: <a href="mailto:<%= contactEmail %>"><%= contactEmail %></a>
+      </p>
+    <% } %>
+  </div>
+</div>

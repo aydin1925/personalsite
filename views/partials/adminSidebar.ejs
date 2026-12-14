@@ -1,0 +1,78 @@
+<%
+  const navItems = [
+    { path: '/admin',          label: 'Dashboard',   icon: 'fa-chart-line',      exact: true },
+    { path: '/admin/posts',    label: 'Blog Yazıları', icon: 'fa-pen-fancy' },
+    { path: '/admin/projects', label: 'Projeler',    icon: 'fa-briefcase' },
+    { path: '/admin/skills',   label: 'Yetenekler',  icon: 'fa-code' },
+    { path: '/admin/messages', label: 'Mesajlar',    icon: 'fa-envelope' },
+    { path: '/admin/about',    label: 'Hakkımda + CV', icon: 'fa-id-badge' },
+    { path: '/admin/settings', label: 'Genel Ayarlar', icon: 'fa-cog' },
+  ];
+
+  function isActive(item) {
+    if (item.exact) return currentPath === item.path;
+    return currentPath === item.path || currentPath.startsWith(item.path + '/');
+  }
+%>
+
+<button class="mobile-toggle-btn" id="mobileToggleBtn">
+  <i class="fas fa-bars"></i>
+</button>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="admin-sidebar" id="adminSidebar">
+
+  <div class="flex justify-between items-center mb-6 px-3">
+    <h4 class="font-extrabold text-xl m-0 text-white">
+      Aydın<span class="text-accent">Şahin</span>
+    </h4>
+    <button class="lg:hidden text-white p-0 border-0 bg-transparent cursor-pointer" id="closeSidebarBtn">
+      <i class="fas fa-times text-lg"></i>
+    </button>
+  </div>
+
+  <nav class="flex flex-col flex-1 mt-3">
+    <% navItems.forEach(item => { %>
+      <a href="<%= item.path %>" class="nav-link-custom <%= isActive(item) ? 'active' : '' %>">
+        <i class="fas <%= item.icon %> mr-2"></i> <%= item.label %>
+      </a>
+    <% }); %>
+
+    <div class="mt-auto pt-4">
+      <hr class="border-t border-white/10 mb-2">
+      <a href="/" target="_blank" class="nav-link-custom">
+        <i class="fas fa-external-link-alt mr-2"></i> Siteyi Görüntüle
+      </a>
+      <a href="/admin/logout" class="nav-link-custom text-danger">
+        <i class="fas fa-sign-out-alt mr-2"></i> Çıkış Yap
+      </a>
+    </div>
+  </nav>
+</aside>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const sidebar = document.getElementById('adminSidebar');
+    const toggleBtn = document.getElementById('mobileToggleBtn');
+    const closeBtn = document.getElementById('closeSidebarBtn');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    if (toggleBtn && sidebar && overlay) {
+      toggleBtn.addEventListener('click', function() {
+        sidebar.classList.add('show');
+        overlay.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      });
+    }
+
+    const closeSidebar = function() {
+      sidebar.classList.remove('show');
+      overlay.classList.remove('show');
+      document.body.style.overflow = '';
+    };
+
+    if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+    if (overlay) overlay.addEventListener('click', closeSidebar);
+  });
+</script>

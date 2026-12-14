@@ -1,0 +1,110 @@
+<div class="wrap about-page">
+
+  <header class="page-head">
+    <div class="page-head-eyebrow">
+      Hakkımda
+      <span class="count">Rev · 012</span>
+    </div>
+    <h1>Merhaba, <em>ben Aydın.</em></h1>
+    <p class="lede">
+      Node.js, PHP ve Flutter üzerine <strong>insan odaklı sistemler</strong> tasarlıyorum. Backend mimarisini insan zekasıyla kuruyor, hızı AI ile katlıyorum.
+    </p>
+  </header>
+
+  <div class="about-grid">
+
+    <aside class="about-card">
+      <div class="about-card-avatar">
+        <img src="/images/profile-pic.png" alt="Aydın Şahin">
+      </div>
+      <h3>Aydın <em>Şahin</em></h3>
+      <div class="role">Backend &amp; Full-stack Developer</div>
+
+      <div class="about-card-meta">
+        <div class="row"><span class="k">Durum</span><span class="v ok">Müsait</span></div>
+        <div class="row"><span class="k">Yanıt</span><span class="v brass">&lt; 24h</span></div>
+        <div class="row"><span class="k">Konum</span><span class="v">TR · UTC+3</span></div>
+        <div class="row"><span class="k">Mod</span><span class="v">Remote · Async</span></div>
+        <div class="row"><span class="k">Başlangıç</span><span class="v">2020</span></div>
+      </div>
+
+      <% if (cvTrUrl || cvEnUrl) { %>
+        <div class="about-cv">
+          <div class="about-cv-label">CV İndir</div>
+          <% if (cvTrUrl) { %>
+            <a href="<%= cvTrUrl %>" download="CV_AydinSahin_TR.pdf" class="about-cv-btn primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+              Türkçe · PDF
+            </a>
+          <% } %>
+          <% if (cvEnUrl) { %>
+            <a href="<%= cvEnUrl %>" download="CV_AydinSahin_EN.pdf" class="about-cv-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+              English · PDF
+            </a>
+          <% } %>
+        </div>
+      <% } %>
+
+      <div class="about-social">
+        <a href="<%= githubUrl %>" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.77.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="<%= linkedinUrl %>" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.26 2.37 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="mailto:info@aydinsahin.dev" aria-label="E-posta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
+        </a>
+      </div>
+    </aside>
+
+    <div class="about-story">
+      <div class="about-section-label">Hikaye</div>
+      <% if (aboutContent && aboutContent.trim()) { %>
+        <%- aboutContent %>
+      <% } else { %>
+        <h2>Bir <em>mühendis,</em> bir yol hikayesi.</h2>
+        <p>
+          Yazılıma lise yıllarında, ilk PHP satırımla başladım — bir formu veritabanına yazan <em>dört satır kod.</em> O anı, bir mimar ilk çizim maketine baktığı şekilde hatırlıyorum: küçük, kaba, ama işin nasıl çalışacağını gösteren.
+        </p>
+        <p>
+          Bugün <strong>Node.js, PHP ve Flutter</strong> ile insan odaklı sistemler kuruyorum. En sevdiğim şey, karmaşık bir problemi <em>sadece işi yapan</em> kadar sade bir çözüme indirmek.
+        </p>
+        <p>
+          Kod yazmadığım zamanlarda mimari desen okuyor, teknoloji tarihine dalıyor ya da yeni bir alanla ilgili derin bir kitap okuyorum.
+        </p>
+      <% } %>
+
+      <div class="about-section-label">Nasıl çalışırım</div>
+      <div class="about-principles">
+        <div class="principle">
+          <div class="num">01</div>
+          <h4>Kod önce insan için</h4>
+          <p>Sistem, kullananın işini kolaylaştırdığı ölçüde doğrudur.</p>
+        </div>
+        <div class="principle">
+          <div class="num">02</div>
+          <h4>Öğrenmeyi öncele</h4>
+          <p>Her proje yeni bir şey öğrenme fırsatı. Rahat bölgeden uzak.</p>
+        </div>
+        <div class="principle">
+          <div class="num">03</div>
+          <h4>Detay + hız dengesi</h4>
+          <p>Mükemmel değil, işleyen. İterasyonla cilalanır.</p>
+        </div>
+        <div class="principle">
+          <div class="num">04</div>
+          <h4>Şeffaf iletişim</h4>
+          <p>Ne düşündüğümü, nerede takıldığımı doğrudan söylerim.</p>
+        </div>
+      </div>
+
+      <div class="about-cta">
+        <p>Bir projede ya da sohbette <em>buluşalım mı?</em></p>
+        <a href="/#contact" class="btn-primary">İletişime Geç <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+  </div>
+</div>

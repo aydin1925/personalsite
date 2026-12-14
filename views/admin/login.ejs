@@ -1,0 +1,28 @@
+<div class="text-center mb-6">
+  <div class="corporate-label justify-center"><div class="line"></div> ADMİN GİRİŞ</div>
+  <h1 class="page-title" style="font-size: 1.6rem; margin: 8px 0 0;">
+    Aydın<span class="text-accent">Şahin</span>
+  </h1>
+</div>
+
+<% if (error) { %>
+  <div class="alert alert-danger">
+    <i class="fas fa-exclamation-triangle"></i>
+    <%= error %>
+  </div>
+<% } %>
+
+<form action="/admin/login" method="POST">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label>
+    Kullanıcı adı
+    <input type="text" name="username" required autofocus>
+  </label>
+  <label>
+    Şifre
+    <input type="password" name="password" required>
+  </label>
+  <button type="submit">
+    <i class="fas fa-sign-in-alt"></i> Giriş Yap
+  </button>
+</form>

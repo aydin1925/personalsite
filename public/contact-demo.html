@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim · Aydın Şahin</title>
+  <style>
+    /* ============================================================
+       RESET & BASE — site teması (sage/emerald)
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    textarea { resize: none !important; }
+
+    :root {
+      --tn-bg:       #E8EFE9;
+      --tn-surface:  #F5F8F5;
+      --tn-elev:     #DEE7E0;
+      --tn-border:   rgba(26, 35, 24, 0.10);
+      --tn-text:     #1A2318;
+      --tn-muted:    #5F6B62;
+      --tn-coral:    #10B981;
+      --tn-coral-2:  #059669;
+      --tn-cyan:     #14B8A6;
+      --tn-cyan-2:   #0D9488;
+      --tn-line:     rgba(26, 35, 24, 0.08);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      --container-width: 1140px;
+      --nav-height: 64px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+    }
+
+    html { scroll-behavior: smooth; background-color: var(--tn-bg); min-height: 100%; }
+    body {
+      font-family: var(--font-sans); font-size: 16px; line-height: 1.6;
+      color: var(--tn-text); background-color: var(--tn-bg);
+      min-height: 100vh; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    a { color: var(--tn-coral); text-decoration: none; transition: color 180ms ease; }
+    a:hover { color: var(--tn-coral-2); }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    nav {
+      position: sticky; top: 0; z-index: 100; height: var(--nav-height);
+      padding: 0 24px; display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid rgba(94, 234, 212, 0.10);
+    }
+    nav a {
+      padding: 8px 16px; color: var(--tn-muted); text-decoration: none;
+      font-weight: 500; font-size: 14px; border-radius: var(--radius-sm);
+      transition: color 150ms, background-color 150ms;
+    }
+    nav a:hover { color: var(--tn-cyan); background: rgba(94, 234, 212, 0.06); }
+    nav a.active { color: var(--tn-coral); font-weight: 700; }
+    @media (max-width: 640px) {
+      nav { padding: 0 12px; gap: 0; }
+      nav a { padding: 8px 10px; font-size: 13px; }
+    }
+
+    /* ============================================================
+       CONTACT PAGE
+       ============================================================ */
+    .contact-page {
+      padding: 80px 24px 100px; position: relative; z-index: 2;
+      animation: fadeInUp 450ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .contact-page-container { max-width: var(--container-width); margin: 0 auto; }
+
+    /* HEAD */
+    .contact-page-head { text-align: center; margin-bottom: 64px; }
+
+    .corporate-label {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      color: var(--tn-coral); letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .corporate-label .line { width: 32px; height: 1.5px; background: var(--tn-coral); opacity: 0.5; }
+
+    .contact-page-title {
+      font-size: clamp(38px, 5.5vw, 72px); font-weight: 800;
+      letter-spacing: -0.04em; line-height: 1.03; color: var(--tn-text); margin: 8px 0 16px;
+    }
+    .contact-page-title-em { color: var(--tn-coral); }
+
+    .contact-page-subtitle {
+      font-size: clamp(15px, 1.6vw, 18px); color: var(--tn-muted);
+      max-width: 52ch; margin: 0 auto; line-height: 1.65;
+    }
+
+    .contact-avail {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 18px; margin-top: 24px;
+      background: rgba(16, 185, 129, 0.07); border: 1px solid rgba(16, 185, 129, 0.22);
+      border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--tn-text);
+    }
+    .avail-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--tn-coral); box-shadow: 0 0 10px var(--tn-coral);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot { 50% { opacity: 0.4; transform: scale(0.75); } }
+
+    /* ============================================================
+       MAIN GRID
+       ============================================================ */
+    .contact-page-grid {
+      display: grid; grid-template-columns: 340px 1fr;
+      gap: 48px; align-items: start;
+    }
+    @media (max-width: 900px) {
+      .contact-page-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* ===== SOL PANEL ===== */
+    .contact-sidebar {
+      display: flex; flex-direction: column; gap: 16px;
+      position: sticky; top: calc(var(--nav-height) + 24px);
+    }
+    @media (max-width: 900px) { .contact-sidebar { position: static; } }
+
+    /* E-posta kartı */
+    .email-card {
+      display: block; padding: 28px 24px;
+      background: var(--tn-surface); border: 1px solid var(--tn-border);
+      border-radius: 20px; color: var(--tn-text); text-decoration: none;
+      transition: all 280ms ease; position: relative; overflow: hidden;
+      box-shadow: 0 12px 32px -16px rgba(15, 24, 21, 0.08);
+    }
+    .email-card::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.14), transparent 55%);
+      pointer-events: none; opacity: 0; transition: opacity 280ms ease;
+    }
+    .email-card:hover {
+      border-color: var(--tn-coral); transform: translateY(-4px);
+      box-shadow: 0 24px 48px -20px rgba(16, 185, 129, 0.3); text-decoration: none;
+    }
+    .email-card:hover::before { opacity: 1; }
+
+    .email-card-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: rgba(16, 185, 129, 0.10);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px; color: var(--tn-coral); transition: all 280ms ease;
+    }
+    .email-card:hover .email-card-icon {
+      background: var(--tn-coral); color: #FFFFFF; transform: scale(1.05);
+    }
+    .email-card-label {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.2em;
+      color: var(--tn-muted); font-weight: 600; margin-bottom: 8px;
+    }
+    .email-card-value {
+      font-size: 18px; font-weight: 700; color: var(--tn-text);
+      letter-spacing: -0.01em; line-height: 1.3; word-break: break-all;
+    }
+    .email-card-cta {
+      margin-top: 14px; font-family: var(--font-mono); font-size: 12px;
+      color: var(--tn-coral); font-weight: 700; letter-spacing: 0.06em;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .email-card-cta svg { transition: transform 220ms ease; }
+    .email-card:hover .email-card-cta svg { transform: translateX(4px); }
+
+    /* Sosyal linkler */
+    .social-block {
+      padding: 20px; background: var(--tn-surface); border: 1px solid var(--tn-border);
+      border-radius: 16px; display: flex; flex-direction: column; gap: 4px;
+      box-shadow: 0 8px 24px -12px rgba(15, 24, 21, 0.06);
+    }
+    .social-block-label {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.2em;
+      color: var(--tn-muted); font-weight: 600; margin-bottom: 8px;
+    }
+    .social-link {
+      display: flex; align-items: center; gap: 14px;
+      padding: 11px 14px; border-radius: 10px; color: var(--tn-text);
+      text-decoration: none; font-weight: 600; font-size: 14px; transition: all 200ms ease;
+    }
+    .social-link svg { color: var(--tn-muted); transition: all 200ms ease; flex-shrink: 0; }
+    .social-link .social-arrow { margin-left: auto; color: var(--tn-muted); opacity: 0; transition: all 200ms ease; }
+    .social-link:hover {
+      background: rgba(16, 185, 129, 0.06); color: var(--tn-coral);
+      text-decoration: none; padding-left: 18px;
+    }
+    .social-link:hover svg { color: var(--tn-coral); }
+    .social-link:hover .social-arrow { opacity: 1; transform: translateX(3px); }
+
+    /* Info kartları */
+    .info-card {
+      padding: 20px; background: rgba(20, 184, 166, 0.04);
+      border: 1px solid rgba(20, 184, 166, 0.14); border-radius: 14px;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .info-card-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(20, 184, 166, 0.10);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--tn-cyan); flex-shrink: 0;
+    }
+    .info-card-text h4 { font-size: 14px; font-weight: 700; color: var(--tn-text); margin: 0 0 4px; letter-spacing: -0.01em; }
+    .info-card-text p { font-size: 13px; color: var(--tn-muted); line-height: 1.5; margin: 0; }
+
+    /* ===== SAĞ PANEL — FORM ===== */
+    .contact-form-panel {
+      padding: 36px; background: #FFFFFF; border: 1px solid var(--tn-border);
+      border-radius: 24px; box-shadow: 0 24px 48px -24px rgba(15, 24, 21, 0.10);
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    @media (max-width: 640px) { .contact-form-panel { padding: 24px 20px; } }
+
+    .form-head { padding-bottom: 20px; border-bottom: 1px solid var(--tn-line); }
+    .form-head-label {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      color: var(--tn-coral); letter-spacing: 0.22em; margin-bottom: 8px;
+    }
+    .form-head-title { font-size: 22px; font-weight: 800; color: var(--tn-text); letter-spacing: -0.03em; margin: 0; }
+    .form-head-desc { font-size: 14px; color: var(--tn-muted); margin: 6px 0 0; line-height: 1.55; }
+
+    /* Form fields */
+    .contact-form-inner { display: flex; flex-direction: column; gap: 0; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+
+    .input-group { display: flex; flex-direction: column; gap: 8px; }
+    .input-group label { display: inline-flex; align-items: baseline; gap: 10px; }
+    .input-num { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--tn-coral); letter-spacing: 0.08em; }
+    .input-label { font-size: 12.5px; font-weight: 700; color: var(--tn-text); letter-spacing: 0.02em; }
+    .input-label em { font-style: normal; color: var(--tn-muted); font-weight: 500; font-size: 11px; margin-left: 4px; }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%; padding: 13px 0; background: transparent;
+      border: none; border-bottom: 1.5px solid var(--tn-border); border-radius: 0;
+      color: var(--tn-text); font-family: inherit; font-size: 15px; font-weight: 500;
+      transition: border-color 220ms ease, box-shadow 220ms ease;
+    }
+    .input-group input::placeholder,
+    .input-group textarea::placeholder { color: rgba(141, 149, 165, 0.45); }
+    .input-group input:focus,
+    .input-group textarea:focus { outline: none; border-bottom-color: var(--tn-coral); box-shadow: 0 2px 0 0 var(--tn-coral); }
+    .input-group textarea { min-height: 120px; line-height: 1.6; }
+
+    /* Submit */
+    .form-footer { display: flex; align-items: center; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
+    .submit-btn {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px; padding: 16px 32px; background: var(--tn-coral); color: #052E1F;
+      font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: 0.02em;
+      border: none; border-radius: 14px; cursor: pointer;
+      transition: all 220ms ease; box-shadow: 0 12px 28px -10px rgba(16, 185, 129, 0.5);
+    }
+    .submit-btn:hover:not(:disabled) {
+      background: var(--tn-coral-2); transform: translateY(-2px);
+      box-shadow: 0 18px 36px -10px rgba(16, 185, 129, 0.55);
+    }
+    .submit-btn:active:not(:disabled) { transform: translateY(0); }
+    .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+    .submit-btn .arrow-icon { transition: transform 220ms ease; }
+    .submit-btn:hover:not(:disabled) .arrow-icon { transform: translateX(5px); }
+
+    .submit-btn .spinner {
+      display: none; width: 18px; height: 18px;
+      border: 2.5px solid rgba(5, 46, 31, 0.25); border-top-color: #052E1F;
+      border-radius: 50%; animation: spin 700ms linear infinite;
+    }
+    .submit-btn.is-loading .btn-label,
+    .submit-btn.is-loading .arrow-icon { display: none; }
+    .submit-btn.is-loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .form-status { min-height: 1.2em; font-size: 13.5px; font-weight: 500; color: var(--tn-muted); }
+    .form-status.is-error { color: #EF4444; }
+
+    /* Privacy hint */
+    .privacy-hint {
+      font-size: 12px; color: var(--tn-muted); line-height: 1.5;
+      display: flex; align-items: flex-start; gap: 8px; padding-top: 4px; margin-top: 16px;
+    }
+    .privacy-hint svg { flex-shrink: 0; margin-top: 1px; opacity: 0.6; }
+
+    /* Success state */
+    .form-success {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 16px; padding: 48px 16px; text-align: center;
+    }
+    .success-check {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(16, 185, 129, 0.10); border: 2.5px solid var(--tn-coral);
+      color: var(--tn-coral); display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.20);
+      animation: check-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes check-pop { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .form-success h3 { color: var(--tn-text); font-size: 1.6rem; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+    .form-success p { color: var(--tn-muted); margin: 0; font-size: 15px; max-width: 36ch; line-height: 1.55; }
+    .success-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 12px; padding: 12px 24px; background: var(--tn-surface);
+      border: 1px solid var(--tn-border); border-radius: 12px;
+      color: var(--tn-text); font-weight: 700; font-size: 14px;
+      text-decoration: none; transition: all 220ms ease;
+    }
+    .success-back:hover {
+      border-color: var(--tn-coral); color: var(--tn-coral);
+      transform: translateY(-2px); text-decoration: none;
+    }
+
+    /* ============================================================
+       SCROLL REVEAL
+       ============================================================ */
+    .reveal-child {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms),
+                  transform 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms);
+    }
+    .reveal.in .reveal-child { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-child { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .pro-footer {
+      background: #1A2318; border-top: 3px solid var(--tn-coral);
+      color: #C7D3C9; padding: 0; position: relative; z-index: 2;
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; padding: 56px 32px 24px; }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 32px;
+      padding-bottom: 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); margin-bottom: 40px;
+    }
+    @media (max-width: 720px) { .footer-top { flex-direction: column; align-items: flex-start; gap: 28px; } }
+    .footer-sig { display: flex; align-items: center; gap: 16px; }
+    .footer-mono {
+      width: 52px; height: 52px; border-radius: 14px; background: var(--tn-coral); color: #052E1F;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 26px; letter-spacing: -0.03em;
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45), inset 0 -3px 0 rgba(5, 46, 31, 0.15);
+      flex-shrink: 0;
+    }
+    .footer-name { font-size: 19px; font-weight: 800; color: #EDF3EF; letter-spacing: -0.02em; line-height: 1; }
+    .footer-name span { color: var(--tn-coral); }
+    .footer-tagline { font-size: 12px; color: #8A9691; margin-top: 4px; font-family: var(--font-mono); letter-spacing: 0.06em; }
+    .footer-contact { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+    @media (max-width: 720px) { .footer-contact { align-items: flex-start; } }
+    .footer-email {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: #C7D3C9; text-decoration: none; font-family: var(--font-mono); font-size: 13px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); transition: all 200ms ease;
+    }
+    .footer-email:hover { color: var(--tn-coral); border-color: var(--tn-coral); background: rgba(16, 185, 129, 0.06); text-decoration: none; }
+    .footer-social { display: flex; gap: 8px; }
+    .footer-social-icon {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #C7D3C9; display: inline-flex; align-items: center; justify-content: center;
+      transition: all 200ms ease; text-decoration: none; font-size: 12px; font-weight: 700;
+    }
+    .footer-social-icon:hover { background: var(--tn-coral); color: #052E1F; border-color: var(--tn-coral); transform: translateY(-2px); text-decoration: none; }
+    .footer-quote-block { text-align: center; padding: 8px 0 32px; margin-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    .pro-footer-quote { font-family: "Iowan Old Style", "Charter", Georgia, serif; font-style: italic; font-size: clamp(15px, 1.4vw, 17px); color: #D5DED8; opacity: 0.9; max-width: 620px; margin: 0 auto 12px; line-height: 1.7; }
+    .pro-footer-attribution { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--tn-coral); text-transform: uppercase; letter-spacing: 0.22em; }
+    .footer-bottom { text-align: right; }
+    @media (max-width: 640px) { .footer-bottom { text-align: center; } }
+    .pro-footer-copy { font-family: var(--font-mono); font-size: 11.5px; color: #6E7A73; margin: 0; letter-spacing: 0.02em; }
+    .pro-footer-copy i { color: var(--tn-coral); font-style: normal; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="/">Anasayfa</a>
+    <a href="/about">Hakkımda</a>
+    <a href="/skills">Yetenekler</a>
+    <a href="/contact" class="active">İletişim</a>
+    <a href="/blog">Blog</a>
+    <a href="/projects">Projeler</a>
+  </nav>
+
+  <!-- CONTACT PAGE -->
+  <section class="contact-page reveal" id="contact-page">
+    <div class="contact-page-container">
+
+      <!-- HEAD -->
+      <div class="contact-page-head reveal-child" style="--delay: 0ms;">
+        <div class="corporate-label"><div class="line"></div> 04 · İLETİŞİM</div>
+        <h1 class="contact-page-title">
+          Bir mesaj bırak,<br><span class="contact-page-title-em">hemen dönüş yaparım.</span>
+        </h1>
+        <p class="contact-page-subtitle">
+          Staj, freelance proje, teknik danışmanlık ya da sadece bir kahve eşliğinde yazılım sohbeti — her şey için yazabilirsin.
+        </p>
+        <div class="contact-avail">
+          <span class="avail-dot"></span>
+          Şu an müsait · Yanıt süresi ~24 saat
+        </div>
+      </div>
+
+      <!-- MAIN GRID -->
+      <div class="contact-page-grid">
+
+        <!-- SOL: İletişim bilgileri -->
+        <aside class="contact-sidebar">
+
+          <!-- E-posta kartı -->
+          <a href="mailto:info@aydinsahin.dev" class="email-card reveal-child" style="--delay: 150ms;">
+            <div class="email-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="email-card-label">E-POSTA</div>
+            <div class="email-card-value">info@aydinsahin.dev</div>
+            <div class="email-card-cta">
+              Yaz
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- Sosyal linkler -->
+          <div class="social-block reveal-child" style="--delay: 250ms;">
+            <div class="social-block-label">SOSYAL</div>
+            <a href="https://github.com/aydin1925" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.77.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+              <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/aydinsahin1925" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.26 2.37 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+              <span>LinkedIn</span>
+              <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+            <a href="https://instagram.com/aydinsahin.dev" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>Instagram</span>
+              <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+          </div>
+
+          <!-- Bilgi kartları -->
+          <div class="info-card reveal-child" style="--delay: 350ms;">
+            <div class="info-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            </div>
+            <div class="info-card-text">
+              <h4>Hızlı Yanıt</h4>
+              <p>Mesajlara genellikle 24 saat içinde dönüş yapıyorum.</p>
+            </div>
+          </div>
+
+          <div class="info-card reveal-child" style="--delay: 420ms;">
+            <div class="info-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="info-card-text">
+              <h4>Türkiye</h4>
+              <p>Uzaktan çalışmaya açığım, her yerden iletişime geçebilirsiniz.</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- SAĞ: Form -->
+        <div class="contact-form-panel reveal-child" style="--delay: 200ms;">
+          <div class="form-head">
+            <div class="form-head-label">MESAJ FORMU</div>
+            <h2 class="form-head-title">Bana ulaş</h2>
+            <p class="form-head-desc">Aşağıdaki formu doldurarak doğrudan mesaj gönderebilirsin.</p>
+          </div>
+
+          <form id="contactForm" action="/contact" method="POST" novalidate>
+            <div class="form-row">
+              <div class="input-group">
+                <label><span class="input-num">01</span><span class="input-label">Adın</span></label>
+                <input type="text" name="name" required autocomplete="name" placeholder="Aydın Şahin">
+              </div>
+              <div class="input-group">
+                <label><span class="input-num">02</span><span class="input-label">E-posta</span></label>
+                <input type="email" name="email" required autocomplete="email" placeholder="sen@ornek.com">
+              </div>
+            </div>
+
+            <div class="input-group" style="margin-top: 20px;">
+              <label><span class="input-num">03</span><span class="input-label">Konu <em>opsiyonel</em></span></label>
+              <input type="text" name="subject" placeholder="Bir proje hakkında konuşmak istiyorum">
+            </div>
+
+            <div class="input-group" style="margin-top: 20px;">
+              <label><span class="input-num">04</span><span class="input-label">Mesaj</span></label>
+              <textarea name="body" rows="5" required placeholder="Selam Aydın! Seninle ... hakkında konuşmak istiyorum."></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="submit-btn" id="submitBtn">
+                <span class="btn-label">Mesajı Gönder</span>
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                <span class="spinner"></span>
+              </button>
+              <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="privacy-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <span>Bilgilerin güvende — yalnızca seninle iletişime geçmek için kullanılacak.</span>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="pro-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-sig">
+          <div class="footer-mono">A</div>
+          <div>
+            <div class="footer-name">Aydın <span>Şahin</span></div>
+            <div class="footer-tagline">Yazılım geliştirici · 2026</div>
+          </div>
+        </div>
+        <div class="footer-contact">
+          <a href="mailto:info@aydinsahin.dev" class="footer-email">info@aydinsahin.dev</a>
+          <div class="footer-social">
+            <a href="https://github.com/aydin1925" target="_blank" class="footer-social-icon">GH</a>
+            <a href="https://linkedin.com/in/aydinsahin1925" target="_blank" class="footer-social-icon">IN</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-quote-block">
+        <p class="pro-footer-quote">"Türk mühendislerinin alnında, Cumhuriyet istikbalini aydınlatan ışık parlar."</p>
+        <div class="pro-footer-attribution">— Mustafa Kemal Atatürk</div>
+      </div>
+      <div class="footer-bottom">
+        <p class="pro-footer-copy">© 2026 Aydın Şahin. Designed &amp; Engineered with <i>♥</i></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Scroll Reveal
+    (function() {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
+    })();
+
+    // Contact Form — AJAX submit (DEMO: simülasyon)
+    (() => {
+      const form   = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      const btn    = document.getElementById('submitBtn');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        status.className = 'form-status';
+        status.textContent = '';
+        btn.classList.add('is-loading');
+        btn.disabled = true;
+
+        try {
+          // Demo: 1.5s bekleme simülasyonu
+          await new Promise(r => setTimeout(r, 1500));
+
+          /* Gerçek sitede bu kısım aktif olacak:
+          const data = new FormData(form);
+          const res = await fetch('/contact', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new URLSearchParams(data)
+          });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || 'Bir hata oluştu.');
+          */
+
+          // Başarı durumu
+          const panel = form.closest('.contact-form-panel');
+          panel.querySelector('.form-head').style.display = 'none';
+          form.innerHTML = `
+            <div class="form-success">
+              <div class="success-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="36" height="36"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3>Mesajın gönderildi!</h3>
+              <p>En kısa sürede sana e-posta ile dönüş yapacağım. Teşekkürler!</p>
+              <a href="contact-demo.html" class="success-back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Yeni mesaj gönder
+              </a>
+            </div>
+          `;
+        } catch (err) {
+          status.textContent = '✗ ' + (err.message || 'Bir hata oluştu. Lütfen tekrar deneyin.');
+          status.classList.add('is-error');
+          btn.classList.remove('is-loading');
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

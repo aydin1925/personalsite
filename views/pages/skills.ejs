@@ -1,0 +1,73 @@
+<div class="wrap skills-page">
+
+  <% const categories = Object.keys(grouped); %>
+  <% let totalSkills = 0; categories.forEach(c => totalSkills += grouped[c].length); %>
+
+  <header class="page-head">
+    <div class="page-head-eyebrow">
+      Yetenekler
+      <span class="count">n = <%= totalSkills.toString().padStart(2, '0') %> · <%= categories.length %> kategori</span>
+    </div>
+    <h1>Kullandığım <em>araçlar.</em></h1>
+    <p class="lede">
+      Projelerimde en çok başvurduğum diller, framework'ler ve altyapı araçları — hangi projelerde ne kadar süredir birlikte olduğumuzla birlikte.
+    </p>
+  </header>
+
+  <% if (categories.length === 0) { %>
+    <div class="skills-empty">Henüz eklenmedi.</div>
+  <% } else { %>
+    <% categories.forEach((cat, ci) => { %>
+      <section class="skills-scene">
+        <div class="skills-scene-head">
+          <div class="skills-scene-badge"><%= cat.charAt(0) %></div>
+          <div class="skills-scene-text">
+            <div class="skills-scene-num">Bölüm <%= String(ci + 1).padStart(2, '0') %></div>
+            <h2><%= cat %></h2>
+            <p class="skills-scene-desc"><b><%= grouped[cat].length %></b> araç · günlük iş akışımın bir parçası</p>
+          </div>
+          <div class="skills-scene-count"><%= String(grouped[cat].length).padStart(2, '0') %></div>
+        </div>
+
+        <div class="skills-scene-grid">
+          <% grouped[cat].forEach(skill => { %>
+            <div class="skill-tile">
+              <div class="skill-tile-top">
+                <% if (skill.icon) { %>
+                  <div class="skill-tile-icon">
+                    <img src="<%= skill.icon %>" alt="<%= skill.name %>">
+                  </div>
+                <% } else { %>
+                  <div class="skill-tile-icon placeholder"><%= skill.name.charAt(0) %></div>
+                <% } %>
+                <div>
+                  <h3 class="skill-tile-name"><%= skill.name %></h3>
+                  <% if (skill.category) { %>
+                    <div class="skill-tile-cat"><%= skill.category %></div>
+                  <% } %>
+                </div>
+              </div>
+
+              <% if (skill.projects && skill.projects.length > 0) { %>
+                <div class="skill-tile-projects">
+                  <div class="skill-tile-projects-label">
+                    <span>Kullanıldığı</span>
+                    <span class="n"><%= skill.projects.length %> proje</span>
+                  </div>
+                  <div class="skill-tile-projects-list">
+                    <% skill.projects.forEach(p => { %>
+                      <a href="/projects/<%= p.slug %>" class="skill-tile-proj"><%= p.title %></a>
+                    <% }); %>
+                  </div>
+                </div>
+              <% } else { %>
+                <div class="skill-tile-noproj">Henüz sergilenen bir projede kullanılmadı.</div>
+              <% } %>
+            </div>
+          <% }); %>
+        </div>
+      </section>
+    <% }); %>
+  <% } %>
+
+</div>

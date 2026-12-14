@@ -1,0 +1,91 @@
+<div class="page-header">
+  <div class="corporate-label"><div class="line"></div> SİSTEM YÖNETİMİ</div>
+  <h2 class="page-title">Site Ayarları</h2>
+  <p class="page-desc">Sitenin genel bilgileri, iletişim ve sosyal medya bağlantıları.</p>
+</div>
+
+<% if (msg) { %>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Swal.fire({
+        icon: 'success',
+        title: 'Ayarlar kaydedildi',
+        toast: true, position: 'top-end',
+        showConfirmButton: false, timer: 2500, timerProgressBar: true
+      });
+      history.replaceState({}, '', '/admin/settings');
+    });
+  </script>
+<% } %>
+
+<form action="/admin/settings" method="POST">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <fieldset>
+    <legend>Genel</legend>
+
+    <label>
+      Site Adı
+      <input type="text" name="site_name" value="<%= settings.site_name || '' %>">
+    </label>
+
+    <label>
+      Slogan
+      <input type="text" name="site_tagline" value="<%= settings.site_tagline || '' %>">
+    </label>
+
+    <label>
+      Footer Metni
+      <input type="text" name="footer_text" value="<%= settings.footer_text || '' %>">
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>İletişim</legend>
+
+    <label>
+      E-posta
+      <input type="email" name="contact_email" value="<%= settings.contact_email || '' %>">
+    </label>
+
+    <label>
+      Telefon
+      <input type="text" name="contact_phone" value="<%= settings.contact_phone || '' %>">
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Sosyal Medya</legend>
+
+    <label>
+      GitHub URL
+      <input type="text" name="github_url" value="<%= settings.github_url || '' %>" placeholder="https://github.com/...">
+    </label>
+
+    <label>
+      LinkedIn URL
+      <input type="text" name="linkedin_url" value="<%= settings.linkedin_url || '' %>" placeholder="https://linkedin.com/in/...">
+    </label>
+
+    <label>
+      Twitter URL
+      <input type="text" name="twitter_url" value="<%= settings.twitter_url || '' %>" placeholder="https://twitter.com/...">
+    </label>
+
+    <label>
+      Instagram URL
+      <input type="text" name="instagram_url" value="<%= settings.instagram_url || '' %>" placeholder="https://instagram.com/...">
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Sistem</legend>
+
+    <label class="inline-check">
+      <input type="checkbox" name="maintenance_mode" value="1" <%= settings.maintenance_mode === '1' ? 'checked' : '' %>>
+      Bakım modu (siteyi ziyaretçilere kapat)
+    </label>
+  </fieldset>
+
+  <button type="submit">Kaydet</button>
+</form>

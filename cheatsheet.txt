@@ -1,0 +1,38 @@
+// Yeni public sayfa eklerken:
+// Statik sayfa
+1. Controller fonksiyonu ekle    → controllers/homeController.js
+   exports.xxx = (req, res) => { res.render('pages/xxx', { title, ... }); };
+
+2. Route ekle                    → routes/index.js
+   router.get('/xxx', homeController.xxx);
+
+3. View oluştur                  → views/pages/xxx.ejs
+   HTML içerik + <%= değişken %>
+
+4. Navbar link                   → views/partials/navbar.ejs
+   <a href="/xxx">Xxx</a>
+
+// Dinamik sayfa
+1. DB tablosu hazır et           → phpMyAdmin
+2. Test verisi ekle              → phpMyAdmin (INSERT)
+
+3. Model oluştur                 → models/Xxx.js
+   exports.getAllX = async () => { ... }
+   exports.findBySlug = async (slug) => { ... }
+
+4. Controller oluştur            → controllers/xxxController.js
+   exports.list   = async (req, res) => { ... }   // await gerekli!
+   exports.detail = async (req, res) => { ... }
+
+5. Router oluştur                → routes/xxx.js
+   router.get('/', xxxController.list);
+   router.get('/:slug', xxxController.detail);
+
+6. app.js'e bağla                → app.js
+   const xxxRouter = require('./routes/xxx');
+   app.use('/xxx', xxxRouter);
+
+7. View'lar oluştur              → views/pages/xxx/list.ejs
+                                 → views/pages/xxx/detail.ejs
+
+8. Navbar link                   → views/partials/navbar.ejs

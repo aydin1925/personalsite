@@ -1,0 +1,51 @@
+<a href="/admin/messages" class="back-link">
+  <i class="fas fa-arrow-left"></i> Mesaj listesine dön
+</a>
+
+<div class="page-header">
+  <div class="corporate-label"><div class="line"></div> MESAJ DETAY</div>
+  <h2 class="page-title"><%= message.name %></h2>
+</div>
+
+<div class="card">
+  <div class="flex justify-between items-start gap-4 flex-wrap mb-4">
+    <div>
+      <div class="text-lg font-bold text-navy mb-1"><%= message.name %></div>
+      <a href="mailto:<%= message.email %>" class="link text-sm">
+        <i class="fas fa-envelope mr-1"></i> <%= message.email %>
+      </a>
+    </div>
+    <div class="text-navy-light text-sm text-right">
+      <i class="far fa-clock mr-1"></i>
+      <%= new Date(message.created_at).toLocaleString('tr-TR') %>
+      <% if (message.ip_address) { %>
+        <br><span class="text-xs opacity-70">IP: <%= message.ip_address %></span>
+      <% } %>
+    </div>
+  </div>
+
+  <% if (message.subject) { %>
+    <div class="pt-4 border-t border-slate-200">
+      <div class="text-xs font-bold uppercase tracking-widest text-accent mb-2">Konu</div>
+      <div class="text-navy font-semibold"><%= message.subject %></div>
+    </div>
+  <% } %>
+
+  <div class="pt-4 mt-4 border-t border-slate-200">
+    <div class="text-xs font-bold uppercase tracking-widest text-accent mb-3">Mesaj</div>
+    <div class="whitespace-pre-wrap leading-relaxed text-navy"><%= message.body %></div>
+  </div>
+</div>
+
+<div class="flex gap-3 mt-6 flex-wrap">
+  <a href="mailto:<%= message.email %>?subject=Re: <%= message.subject || 'İletişim' %>" class="btn-accent">
+    <i class="fas fa-reply"></i> E-posta ile Cevapla
+  </a>
+
+  <form action="/admin/messages/<%= message.id %>/delete" method="POST" class="js-delete-form" style="padding:0;background:transparent;border:none;margin:0;">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button type="submit" class="btn-outline-navy hover:!border-red-500 hover:!text-red-600">
+      <i class="fas fa-trash"></i> Mesajı Sil
+    </button>
+  </form>
+</div>

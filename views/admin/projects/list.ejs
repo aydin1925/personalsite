@@ -1,0 +1,90 @@
+<div class="page-header">
+  <div class="page-header-row">
+    <div>
+      <div class="corporate-label"><div class="line"></div> PORTFOLYO</div>
+      <h2 class="page-title">Projeler</h2>
+      <p class="page-desc">Portfolyoda gösterilecek projeler.</p>
+    </div>
+    <a href="/admin/projects/new" class="btn-accent">
+      <i class="fas fa-plus"></i> Yeni Proje
+    </a>
+  </div>
+</div>
+
+<% if (msg) { %>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mesajlar = {
+        created: 'Proje eklendi.',
+        updated: 'Proje güncellendi.',
+        deleted: 'Proje silindi.'
+      };
+      Swal.fire({
+        icon: 'success',
+        title: mesajlar['<%= msg %>'] || 'İşlem başarılı',
+        toast: true, position: 'top-end',
+        showConfirmButton: false, timer: 2500, timerProgressBar: true
+      });
+      history.replaceState({}, '', '/admin/projects');
+    });
+  </script>
+<% } %>
+
+<% if (projects.length === 0) { %>
+  <div class="empty-state">
+    <i class="fas fa-briefcase text-2xl mb-3 block text-accent"></i>
+    Henüz proje yok.
+  </div>
+<% } else { %>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Görsel</th>
+        <th>Başlık</th>
+        <th>Teknoloji</th>
+        <th>Sıra</th>
+        <th>Durum</th>
+        <th>İşlem</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% projects.forEach(project => { %>
+        <tr>
+          <td>
+            <% if (project.cover_image) { %>
+              <img src="<%= project.cover_image %>" alt="" class="table-thumb">
+            <% } else { %>
+              <span class="text-navy-light text-sm">—</span>
+            <% } %>
+          </td>
+          <td>
+            <a href="/projects/<%= project.slug %>" target="_blank" class="link"><%= project.title %></a>
+            <br>
+            <small class="text-navy-light"><%= project.slug %></small>
+          </td>
+          <td class="text-navy-light text-sm">
+            <%= project.tech_stack || '—' %>
+          </td>
+          <td><%= project.display_order %></td>
+          <td>
+            <% if (project.is_visible) { %>
+              <span class="badge badge-success">Görünür</span>
+            <% } else { %>
+              <span class="badge badge-muted">Gizli</span>
+            <% } %>
+          </td>
+          <td>
+            <div class="row-actions">
+              <a href="/admin/projects/<%= project.id %>/edit" class="link">Düzenle</a>
+              <span class="separator">·</span>
+              <form action="/admin/projects/<%= project.id %>/delete" method="POST" class="js-delete-form">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="link-danger">Sil</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>

@@ -1,0 +1,76 @@
+<a href="/admin/posts" class="back-link">
+  <i class="fas fa-arrow-left"></i> Blog listesine dön
+</a>
+
+<div class="page-header">
+  <div class="corporate-label"><div class="line"></div> BLOG</div>
+  <h2 class="page-title"><%= title %></h2>
+</div>
+
+<% if (error) { %>
+  <div class="alert alert-danger">
+    <i class="fas fa-exclamation-triangle"></i>
+    <%= error %>
+  </div>
+<% } %>
+
+<form action="<%= action %>" method="POST">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <label>
+    Başlık *
+    <input type="text" name="title" required value="<%= post.title || '' %>">
+  </label>
+
+  <label>
+    Slug *
+    <small>URL'de görünecek, örn: nodejs-nedir</small>
+    <input type="text" name="slug" required pattern="[a-z0-9-]+" value="<%= post.slug || '' %>">
+  </label>
+
+  <label>
+    Özet
+    <small>Liste sayfasında görünecek kısa açıklama</small>
+    <textarea name="excerpt" rows="2"><%= post.excerpt || '' %></textarea>
+  </label>
+
+  <label>
+    İçerik *
+    <textarea name="content" rows="14" required><%= post.content || '' %></textarea>
+  </label>
+
+  <label>
+    Kapak Görseli URL
+    <small>Opsiyonel</small>
+    <input type="text" name="cover_image" value="<%= post.cover_image || '' %>">
+  </label>
+
+  <fieldset>
+    <legend>SEO</legend>
+
+    <label>
+      Meta Title
+      <small>Boş ise başlık kullanılır</small>
+      <input type="text" name="meta_title" value="<%= post.meta_title || '' %>">
+    </label>
+
+    <label>
+      Meta Description
+      <small>155 karakter altında ideal</small>
+      <textarea name="meta_description" rows="2" maxlength="500"><%= post.meta_description || '' %></textarea>
+    </label>
+
+    <label>
+      OG Image URL
+      <small>Sosyal medyada görünecek görsel</small>
+      <input type="text" name="og_image" value="<%= post.og_image || '' %>">
+    </label>
+  </fieldset>
+
+  <label class="inline-check">
+    <input type="checkbox" name="published" value="1" <%= post.published ? 'checked' : '' %>>
+    Yayınla (işaretlemezsen taslak olarak kaydolur)
+  </label>
+
+  <button type="submit"><%= submitLabel %></button>
+</form>
