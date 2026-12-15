@@ -113,7 +113,10 @@ app.use(session({
   name: 'aydinsid',                    // default 'connect.sid' yerine — framework parmak izi azalt
   secret: process.env.SESSION_SECRET,
   resave: false,
-  saveUninitialized: false,
+  // CSRF korumasi sessionID'yi kullaniyor. saveUninitialized: false durumunda
+  // GET sayfasinda session save edilmez, cookie gitmez, POST'ta yeni SID uretilir
+  // → CSRF hash mismatch → 403. Bu yuzden true olmali: her istege session cookie gitsin.
+  saveUninitialized: true,
   cookie: {
     maxAge: 1000 * 60 * 60 * 24 * 7,   // 7 gun
     httpOnly: true,                     // JS'ten okunamaz (XSS korumasi)
