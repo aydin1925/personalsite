@@ -25,7 +25,10 @@ const {
 } = doubleCsrf({
   getSecret: () => process.env.CSRF_SECRET,
   getSessionIdentifier: (req) => req.sessionID || req.ip || 'anon',
-  cookieName: isProd ? '__Host-aydin.csrf' : 'aydin.csrf',
+  // __Host- prefix prod'da cok katidir (HTTPS + no Domain + Path=/ + Secure).
+  // Hostinger reverse proxy arkasinda bazen tarayici cookie'yi reddeder.
+  // Prefix kaldirildi — HttpOnly + Secure + SameSite=Lax zaten yeterli savunma.
+  cookieName: 'aydin.csrf',
   cookieOptions: {
     sameSite: 'lax',
     secure: isProd,
