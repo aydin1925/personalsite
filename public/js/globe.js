@@ -33,15 +33,24 @@
   }
 
   function buildGlobe() {
+    // Boyut mount (#globeViz) uzerinden — container daha buyuk (stage),
+    // mount ise inset: 10% ile daralmis gercek alan. Yanlis boyut
+    // kullanilirsa canvas mount'tan tasip globe kaymis gorunur.
+    var w = mount.clientWidth;
+    var h = mount.clientHeight;
+
     var globe = Globe()(mount)
       .globeImageUrl('/vendor/earth.jpg')
       .backgroundColor('rgba(0,0,0,0)')
       .showAtmosphere(true)
-      .atmosphereColor('#10B981')
-      .atmosphereAltitude(0.18)
-      .width(container.clientWidth)
-      .height(container.clientHeight)
+      .atmosphereColor('#E8B876')      // brass tonu (tema uyumlu)
+      .atmosphereAltitude(0.12)        // dusurunce earth canvas icinde daha buyuk
+      .width(w)
+      .height(h)
       .enablePointerInteraction(false);
+
+    // Camera'yi yakinlastir — default altitude ~2.5, 1.7 ile earth cok daha buyuk
+    globe.pointOfView({ altitude: 1.7 }, 0);
 
     // 23.5° eksen eğikliği — gerçek dünya gibi
     var TILT = 23.5 * Math.PI / 180;
@@ -70,13 +79,13 @@
     });
     visIO.observe(container);
 
-    // Responsive
+    // Responsive — mount boyutuna göre güncelle
     var resizeTimer;
     window.addEventListener('resize', function() {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(function() {
-        globe.width(container.clientWidth);
-        globe.height(container.clientHeight);
+        globe.width(mount.clientWidth);
+        globe.height(mount.clientHeight);
       }, 150);
     });
   }

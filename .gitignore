@@ -23,3 +23,7 @@ build/
 
 # Uploads (kullanicidan gelen dosyalar - opsiyonel, sen karar vereceksin)
 public/uploads/
+
+# DB schema + seed (admin hash iceriyor, repoda olmasin)
+schema.sql
+*.sql
