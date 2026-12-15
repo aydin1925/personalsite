@@ -1,23 +1,23 @@
 /* ============================================================
-   Admin Panel — Tokyo Night teması
-   Deep indigo bg + coral primary + cyan secondary + ivory text
+   Admin Panel — v12 teması (Deep Forest + Brass)
+   Ana sayfa teması ile tam uyumlu
    ============================================================ */
 
 :root {
-  /* Tokyo Night palette */
-  --tn-bg:        #0F1024;   /* deep indigo (main bg) */
-  --tn-sidebar:   #0A0B1C;   /* biraz daha koyu (hiyerarşi) */
-  --tn-surface:   #171933;   /* card/panel */
-  --tn-elev:      #1F2144;   /* elevated (hover, fieldset bg) */
-  --tn-border:    rgba(228, 229, 240, 0.08);
-  --tn-border-hover: rgba(125, 207, 255, 0.20);
-  --tn-text:      #E4E5F0;   /* ivory */
-  --tn-muted:     #7A80A8;   /* lavender-gray */
-  --tn-muted-2:   #5A607F;
-  --tn-coral:     #F26B5A;   /* primary */
-  --tn-coral-2:   #F89584;   /* coral light (hover) */
-  --tn-cyan:      #7DCFFF;   /* secondary */
-  --tn-cyan-2:    #A5DFFF;   /* cyan light */
+  /* v12 palette — ana sayfa ile ayni */
+  --tn-bg:        #1B2A24;   /* deep forest */
+  --tn-sidebar:   #16221D;   /* biraz daha koyu */
+  --tn-surface:   #263630;   /* card/panel */
+  --tn-elev:      #304038;   /* elevated (hover, fieldset bg) */
+  --tn-border:    rgba(237, 228, 206, 0.10);
+  --tn-border-hover: rgba(212, 160, 89, 0.28);
+  --tn-text:      #EDE4CE;   /* warm off-white */
+  --tn-muted:     #8A8779;   /* warm gray */
+  --tn-muted-2:   #6A6757;
+  --tn-coral:     #D4A059;   /* brass — primary accent */
+  --tn-coral-2:   #E8B876;   /* brass hi (hover) */
+  --tn-cyan:      #7BAF7B;   /* moss green — secondary (success) */
+  --tn-cyan-2:    #93C593;   /* moss light */
 
   /* Legacy alias — eski isimleri kırılmadan tut */
   --navy:         var(--tn-text);
@@ -33,20 +33,26 @@
   --sidebar-bg: var(--tn-sidebar);
   --sidebar-active: var(--tn-surface);
   --sidebar-accent: var(--tn-coral);
+
+  /* v12 font ailesi */
+  --f-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-serif: "Fraunces", Georgia, serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--f-body);
   -webkit-font-smoothing: antialiased;
   background-color: var(--tn-bg);
   background-image:
-    radial-gradient(circle at 15% 10%, rgba(242, 107, 90, 0.06), transparent 45%),
-    radial-gradient(circle at 85% 90%, rgba(125, 207, 255, 0.05), transparent 45%);
+    radial-gradient(circle at 15% 10%, rgba(212, 160, 89, 0.06), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(123, 175, 123, 0.04), transparent 45%);
   color: var(--tn-text);
   overflow-x: hidden;
+  letter-spacing: -0.005em;
 }
 
 /* Utility color classes — TN paletinde anlamları güncellendi */
@@ -709,8 +715,8 @@ label.inline-check input { accent-color: var(--tn-coral); }
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
-.badge-success { background: rgba(134, 239, 172, 0.12); color: #86EFAC; border: 1px solid rgba(134, 239, 172, 0.30); }
-.badge-muted   { background: rgba(148, 163, 184, 0.12); color: #94A3B8; border: 1px solid rgba(148, 163, 184, 0.25); }
+.badge-success { background: rgba(123, 175, 123, 0.12); color: #A3D6A3; border: 1px solid rgba(123, 175, 123, 0.30); }
+.badge-muted   { background: rgba(138, 135, 121, 0.12); color: #8A8779; border: 1px solid rgba(138, 135, 121, 0.25); }
 .badge-accent  { background: rgba(242, 107, 90, 0.14); color: var(--tn-coral); border: 1px solid rgba(242, 107, 90, 0.35); }
 .badge-danger  { background: rgba(248, 113, 113, 0.14); color: #FCA5A5; border: 1px solid rgba(248, 113, 113, 0.30); }
 
@@ -851,9 +857,9 @@ body.admin-auth .login-card form {
   align-items: center;
   gap: 10px;
 }
-.alert-success { background: rgba(134, 239, 172, 0.10); color: #86EFAC; border-left: 4px solid #4ADE80; }
+.alert-success { background: rgba(123, 175, 123, 0.10); color: #A3D6A3; border-left: 4px solid #7BAF7B; }
 .alert-danger  { background: rgba(248, 113, 113, 0.10); color: #FCA5A5; border-left: 4px solid #F87171; }
-.alert-warning { background: rgba(251, 191, 36, 0.10); color: #FCD34D; border-left: 4px solid #F59E0B; }
+.alert-warning { background: rgba(212, 160, 89, 0.10); color: #E8B876; border-left: 4px solid #D4A059; }
 .alert-error   { background: rgba(248, 113, 113, 0.10); color: #FCA5A5; border-left: 4px solid #F87171; }
 
 /* ============================================================
@@ -886,7 +892,7 @@ a:hover { color: var(--tn-cyan-2); text-decoration: underline; }
   letter-spacing: 0.5px;
   display: inline-block;
 }
-.status-active   { background: rgba(134, 239, 172, 0.12); color: #86EFAC; }
-.status-inactive { background: rgba(148, 163, 184, 0.12); color: #94A3B8; }
-.status-warning  { background: rgba(251, 191, 36, 0.12); color: #FCD34D; }
+.status-active   { background: rgba(123, 175, 123, 0.12); color: #A3D6A3; }
+.status-inactive { background: rgba(138, 135, 121, 0.12); color: #8A8779; }
+.status-warning  { background: rgba(212, 160, 89, 0.12); color: #E8B876; }
 .status-danger   { background: rgba(248, 113, 113, 0.12); color: #FCA5A5; }
