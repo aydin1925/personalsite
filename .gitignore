@@ -27,3 +27,6 @@ public/uploads/
 # DB schema + seed (admin hash iceriyor, repoda olmasin)
 schema.sql
 *.sql
+
+# Profil fotografi — admin panelinden upload edilir, repoda durmaz
+public/images/profile-pic.png
