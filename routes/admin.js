@@ -9,7 +9,7 @@ const skillsController = require('../controllers/admin/skillsController');
 const aboutController = require('../controllers/admin/aboutController');
 const githubController = require('../controllers/admin/githubController');
 const { requireAuth } = require('../middlewares/auth');
-const { projectUpload, skillUpload, cvUpload } = require('../middlewares/upload');
+const { projectUpload, skillUpload, cvUpload, aboutUpload } = require('../middlewares/upload');
 const { adminLoginLimiter } = require('../middlewares/rateLimit');
 
 // ============================================================
@@ -65,7 +65,11 @@ router.post('/settings',  settingsController.save);
 // multer.fields — birden fazla file input icin
 router.get('/about',   aboutController.form);
 router.post('/about',
-  cvUpload.fields([{ name: 'cv_tr', maxCount: 1 }, { name: 'cv_en', maxCount: 1 }]),
+  aboutUpload.fields([
+    { name: 'cv_tr',       maxCount: 1 },
+    { name: 'cv_en',       maxCount: 1 },
+    { name: 'profile_pic', maxCount: 1 }
+  ]),
   aboutController.save
 );
 

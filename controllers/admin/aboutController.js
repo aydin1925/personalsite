@@ -31,12 +31,18 @@ exports.save = async (req, res) => {
   // 3) CV EN — ayni sekilde
   await handleCvUpload(req.files?.cv_en?.[0], settings.cv_en_url, 'cv_en_url');
 
+  // 4) Profil fotosu — yeni upload varsa eski silinir, path 'profile_pic_url'e yazilir
+  await handleProfileUpload(req.files?.profile_pic?.[0], settings.profile_pic_url);
+
   // Silme istegi geldiyse (checkbox)
   if (req.body.delete_cv_tr === '1') {
     await deleteCv(settings.cv_tr_url, 'cv_tr_url');
   }
   if (req.body.delete_cv_en === '1') {
     await deleteCv(settings.cv_en_url, 'cv_en_url');
+  }
+  if (req.body.delete_profile_pic === '1') {
+    await deleteCv(settings.profile_pic_url, 'profile_pic_url');
   }
 
   // Locals'i yenile ki public /about anlik yenilenmis degerleri gorsun
@@ -56,6 +62,19 @@ async function handleCvUpload(file, oldPath, settingKey) {
   }
 
   await Setting.set(settingKey, newPath);
+}
+
+// Yardimci: profil fotosu — ayni mantik, farkli klasor
+async function handleProfileUpload(file, oldPath) {
+  if (!file) return;
+  const newPath = '/uploads/profile/' + file.filename;
+
+  if (oldPath && oldPath.startsWith('/uploads/')) {
+    const abs = path.join(__dirname, '..', '..', 'public', oldPath);
+    fs.unlink(abs, () => {});
+  }
+
+  await Setting.set('profile_pic_url', newPath);
 }
 
 // Yardimci: CV'yi tamamen sil

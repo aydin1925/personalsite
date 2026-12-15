@@ -28,6 +28,35 @@
 <form action="/admin/about?_csrf=<%= encodeURIComponent(csrfToken) %>" method="POST" enctype="multipart/form-data">
 
   <fieldset>
+    <legend>Profil Fotoğrafı</legend>
+
+    <% if (settings.profile_pic_url) { %>
+      <p class="text-sm mb-3" style="display: flex; align-items: center; gap: 16px;">
+        <img src="<%= settings.profile_pic_url %>" alt="Mevcut profil" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--tn-coral);">
+        <span>
+          <i class="fas fa-image text-accent mr-1"></i>
+          Mevcut: <a href="<%= settings.profile_pic_url %>" target="_blank" class="link"><%= settings.profile_pic_url %></a>
+        </span>
+      </p>
+      <label class="inline-check" style="color: #dc2626 !important;">
+        <input type="checkbox" name="delete_profile_pic" value="1">
+        Mevcut fotoğrafı sil (sitede varsayılan A harfi gösterilir)
+      </label>
+    <% } else { %>
+      <p class="text-sm mb-3" style="color: var(--tn-muted);">
+        <i class="fas fa-info-circle mr-1"></i>
+        Henüz profil fotoğrafı yok — site varsayılan avatar gösteriyor.
+      </p>
+    <% } %>
+
+    <label>
+      Yeni fotoğraf yükle
+      <small>JPG / PNG / WebP · en fazla 3 MB · kare (1:1) öneri</small>
+      <input type="file" name="profile_pic" accept="image/jpeg,image/png,image/webp">
+    </label>
+  </fieldset>
+
+  <fieldset>
     <legend>İçerik</legend>
 
     <label>

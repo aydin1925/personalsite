@@ -22,7 +22,8 @@ exports.index = async (req, res) => {
     email: settings.contact_email || 'info@aydinsahin.dev',
     githubUrl: settings.github_url || 'https://github.com/aydin1925',
     linkedinUrl: settings.linkedin_url || 'https://linkedin.com/in/aydinsahin1925',
-    instagramUrl: settings.instagram_url || 'https://instagram.com/aydinsahin.dev'
+    instagramUrl: settings.instagram_url || 'https://instagram.com/aydinsahin.dev',
+    profilePic: settings.profile_pic_url || '/images/profile-pic.png'
   });
 };
 
@@ -34,7 +35,8 @@ exports.about = async (req, res) => {
     cvTrUrl: settings.cv_tr_url || null,
     cvEnUrl: settings.cv_en_url || null,
     githubUrl: settings.github_url || 'https://github.com/aydin1925',
-    linkedinUrl: settings.linkedin_url || 'https://linkedin.com/in/aydinsahin1925'
+    linkedinUrl: settings.linkedin_url || 'https://linkedin.com/in/aydinsahin1925',
+    profilePic: settings.profile_pic_url || '/images/profile-pic.png'
   });
 };
 
